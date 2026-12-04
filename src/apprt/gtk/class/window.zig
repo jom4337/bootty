@@ -1422,7 +1422,7 @@ pub const Window = extern struct {
     ) callconv(.c) ?[*:0]const u8 {
         if (title_override_) |v| return glib.ext.dupeZ(u8, std.mem.span(v));
         if (title_) |v| return glib.ext.dupeZ(u8, std.mem.span(v));
-        return glib.ext.dupeZ(u8, "Ghostty");
+        return glib.ext.dupeZ(u8, "bootty");
     }
 
     fn closureSubtitle(
@@ -2068,22 +2068,24 @@ pub const Window = extern struct {
         _: ?*glib.Variant,
         self: *Self,
     ) callconv(.c) void {
-        const name = "Ghostty";
+        const name = "bootty";
         const icon = build_config.bundle_id;
-        const website = "https://ghostty.org";
+        const website = "https://github.com/jom4337/bootty";
 
         adw.showAboutDialog(
             self.as(gtk.Widget),
             "application-name",
             name,
             "developer-name",
-            i18n._("Ghostty Developers"),
+            "bootty contributors",
+            "comments",
+            "A fork of Ghostty with a separate color theme for each tile.",
             "application-icon",
             icon,
             "version",
             build_config.version_string.ptr,
             "issue-url",
-            "https://github.com/ghostty-org/ghostty/issues",
+            "https://github.com/jom4337/bootty/issues",
             "website",
             website,
             @as(?*anyopaque, null),
