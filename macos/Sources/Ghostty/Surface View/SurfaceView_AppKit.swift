@@ -180,6 +180,10 @@ extension Ghostty {
         /// state so we're mixing this with direct surface access.
         private(set) var surfaceModel: Ghostty.Surface?
 
+        /// bootty: The tile theme and decoration colors of this surface.
+        /// Updated by refreshTileInfo (see TileFrame.swift).
+        @Published var tileInfo = Ghostty.TileInfo()
+
         /// Returns the underlying C value for the surface. See "note" on surfaceModel.
         override var surface: ghostty_surface_t? {
             surfaceModel?.unsafeCValue
@@ -393,6 +397,10 @@ extension Ghostty {
                 return
             }
             self.surfaceModel = Ghostty.Surface(cSurface: surface)
+
+            // bootty: A new surface can start with a tile theme
+            // (tile-theme-new), so read its tile colors now.
+            refreshTileInfo()
 
             // Setup our tracking area so we get mouse moved events
             updateTrackingAreas()
@@ -787,6 +795,9 @@ extension Ghostty {
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 self.derivedConfig = DerivedConfig(config)
+
+                // bootty: The tile theme or the base colors can change.
+                self.refreshTileInfo()
 
                 // If the cached OSC 11 background color disagrees with the new
                 // config-derived background, drop it so window chrome follows

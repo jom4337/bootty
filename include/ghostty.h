@@ -560,6 +560,13 @@ typedef struct {
   uint8_t b;
 } ghostty_config_color_s;
 
+// bootty: the decoration colors of a tile
+typedef struct {
+  ghostty_config_color_s background;
+  ghostty_config_color_s foreground;
+  ghostty_config_color_s accent;
+} ghostty_tile_colors_s;
+
 // config.ColorList
 typedef struct {
   const ghostty_config_color_s* GHOSTTY_NULL_UNSPECIFIED colors;
@@ -1226,6 +1233,8 @@ GHOSTTY_API bool ghostty_surface_set_tile_theme(ghostty_surface_t,
                                                 const char*,
                                                 uintptr_t);
 GHOSTTY_API ghostty_string_s ghostty_tile_theme_list(void);
+GHOSTTY_API bool ghostty_surface_tile_colors(ghostty_surface_t,
+                                             ghostty_tile_colors_s*);
 GHOSTTY_API void ghostty_surface_set_color_scheme(ghostty_surface_t,
                                                      ghostty_color_scheme_e);
 GHOSTTY_API ghostty_input_mods_e ghostty_surface_key_translation_mods(ghostty_surface_t,

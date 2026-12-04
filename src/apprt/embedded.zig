@@ -2058,6 +2058,53 @@ pub const CAPI = struct {
         return true;
     }
 
+    /// ghostty_tile_colors_s
+    const TileColors = extern struct {
+        background: Config.Color.C,
+        foreground: Config.Color.C,
+        accent: Config.Color.C,
+    };
+
+    /// bootty: Get the decoration colors of the surface (for the tile
+    /// border and title bar). The colors come from the app configuration
+    /// with the conditional state and the tile theme of the surface, the
+    /// same as in `Surface.updateConfig`. Returns false on error.
+    export fn ghostty_surface_tile_colors(
+        surface: *Surface,
+        out: *TileColors,
+    ) bool {
+        const alloc = global.alloc();
+        const core = &surface.core_surface;
+        const base: *const Config = &surface.app.config;
+
+        var cond_: ?Config = base.changeConditionalState(
+            core.config_conditional_state,
+        ) catch |err| err: {
+            log.warn("failed to apply conditional state for tile colors err={}", .{err});
+            break :err null;
+        };
+        defer if (cond_) |*c| c.deinit();
+        const cond: *const Config = if (cond_) |*c| c else base;
+
+        var tile_: ?Config = if (core.getTileTheme()) |name|
+            configpkg.tile_theme.apply(alloc, cond, name) catch |err| tile: {
+                log.warn("failed to apply tile theme for tile colors err={}", .{err});
+                break :tile null;
+            }
+        else
+            null;
+        defer if (tile_) |*c| c.deinit();
+        const config: *const Config = if (tile_) |*c| c else cond;
+
+        const colors = configpkg.tile_theme.Colors.fromConfig(config);
+        out.* = .{
+            .background = colors.background.cval(),
+            .foreground = colors.foreground.cval(),
+            .accent = colors.accent.cval(),
+        };
+        return true;
+    }
+
     /// bootty: Returns the names of all available themes, sorted, with one
     /// name on each line. The returned string must be freed by the caller
     /// via ghostty_string_free.

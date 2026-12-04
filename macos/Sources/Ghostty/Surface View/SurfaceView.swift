@@ -30,6 +30,14 @@ extension Ghostty {
         }
 
         var body: some View {
+            // bootty: the tile title bar and border.
+            TileFrame(surfaceView: surfaceView, isSplit: isSplit, focused: isFocusedSurface) {
+                surfaceContent
+            }
+        }
+
+        @ViewBuilder
+        private var surfaceContent: some View {
             let center = NotificationCenter.default
 
             ZStack {
