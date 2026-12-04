@@ -2068,7 +2068,7 @@ pub const Window = extern struct {
         self: *Self,
     ) callconv(.c) void {
         const name = "Ghostty";
-        const icon = "com.mitchellh.ghostty";
+        const icon = build_config.bundle_id;
         const website = "https://ghostty.org";
 
         adw.showAboutDialog(

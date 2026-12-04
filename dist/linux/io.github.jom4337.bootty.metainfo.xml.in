@@ -3,22 +3,21 @@
   <id>@APPID@</id>
   <launchable type="desktop-id">@APPID@.desktop</launchable>
   <name>@NAME@</name>
-  <url type="homepage">https://ghostty.org</url>
-  <url type="help">https://ghostty.org/docs</url>
-  <url type="bugtracker">https://github.com/ghostty-org/ghostty/discussions</url>
-  <url type="contact">https://ghostty.org/docs/help</url>
-  <url type="contribute">https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md</url>
-  <url type="translate">https://github.com/ghostty-org/ghostty/blob/main/po/README_TRANSLATORS.md</url>
-  <url type="vcs-browser">https://github.com/ghostty-org/ghostty</url>
-  <summary>Ghostty is a fast, feature-rich, and cross-platform terminal emulator</summary>
+  <url type="homepage">https://github.com/jom4337/bootty</url>
+  <url type="bugtracker">https://github.com/jom4337/bootty/issues</url>
+  <url type="vcs-browser">https://github.com/jom4337/bootty</url>
+  <summary>A fork of Ghostty with a separate color theme for each tile</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <content_rating type="oars-1.1" />
-  <developer id="com.mitchellh">
-    <name>Mitchell Hashimoto</name>
+  <developer id="io.github.jom4337">
+    <name>bootty contributors</name>
   </developer>
-  <update_contact>m@mitchellh.com</update_contact>
   <description>
+    <p>
+      bootty is a fork of Ghostty. Each tile (window, tab or split) can have
+      its own color theme, so that many tiled terminals are easy to identify.
+    </p>
     <p>
       Ghostty is a terminal emulator that differentiates itself by being fast,
       feature-rich, and native. While there are many excellent terminal
@@ -38,7 +37,7 @@
     -->
     <display_length compare="ge">360</display_length>
   </requires>
-  <translation type="gettext">com.mitchellh.ghostty</translation>
+  <translation type="gettext">io.github.jom4337.bootty</translation>
 
   <!--
     TODO: Generate manifest location data.

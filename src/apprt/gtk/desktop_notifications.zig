@@ -6,6 +6,7 @@ const assert = std.debug.assert;
 const gio = @import("gio");
 const glib = @import("glib");
 const Application = @import("class/application.zig").Application;
+const build_config = @import("../../build_config.zig");
 
 const DesktopNotifications = @This();
 const log = std.log.scoped(.gtk_desktop_notifications);
@@ -54,7 +55,7 @@ pub fn send(
     defer notification.unref();
     notification.setBody(body);
 
-    const icon = gio.ThemedIcon.new("com.mitchellh.ghostty");
+    const icon = gio.ThemedIcon.new(build_config.bundle_id);
     defer icon.unref();
     notification.setIcon(icon.as(gio.Icon));
     notification.setDefaultActionAndTargetValue(
