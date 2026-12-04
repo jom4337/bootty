@@ -54,15 +54,10 @@ def ghost_path(cr, cx, top, w, h, waves):
 
 
 def draw(cr, simple):
-    # Tile with a soft shadow.
-    cr.save()
-    rounded_rect(cr, 104, 128, 816, 816, 150)
-    cr.set_source_rgba(0, 0, 0, 0.28)
-    cr.fill()
-    cr.restore()
-
-    rounded_rect(cr, 96, 104, 832, 816, 150)
-    grad = cairo.LinearGradient(0, 104, 0, 920)
+    # Full-bleed tile, the same size as other COSMIC app icons (for
+    # example Brave Origin). No drop shadow.
+    rounded_rect(cr, 8, 8, 1008, 1008, 230)
+    grad = cairo.LinearGradient(0, 0, 0, 1024)
     grad.add_color_stop_rgb(0, 0.17, 0.16, 0.22)
     grad.add_color_stop_rgb(1, 0.08, 0.07, 0.11)
     cr.set_source(grad)
@@ -70,6 +65,11 @@ def draw(cr, simple):
     cr.set_line_width(10)
     cr.set_source_rgba(1, 1, 1, 0.10)
     cr.stroke()
+
+    # Draw the ghost 25% larger than its design size, around the center.
+    cr.translate(512, 512)
+    cr.scale(1.25, 1.25)
+    cr.translate(-512, -512)
 
     # Ghost, filled with horizontal pride stripes.
     gx, gtop, gw, gh = 512, 200, 560, 540

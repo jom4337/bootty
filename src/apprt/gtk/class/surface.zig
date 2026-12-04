@@ -328,6 +328,27 @@ pub const Surface = extern struct {
             );
         };
 
+        /// bootty: True while the tile theme picker of this surface is open.
+        /// The picker takes the keyboard focus, but the surface must not
+        /// look unfocused, so that the live preview is easy to see.
+        pub const @"tile-theme-picking" = struct {
+            pub const name = "tile-theme-picking";
+            const impl = gobject.ext.defineProperty(
+                name,
+                Self,
+                bool,
+                .{
+                    .default = false,
+                    .accessor = gobject.ext.privateFieldAccessor(
+                        Self,
+                        Private,
+                        &Private.offset,
+                        "tile_theme_picking",
+                    ),
+                },
+            );
+        };
+
         pub const @"is-split" = struct {
             pub const name = "is-split";
             const impl = gobject.ext.defineProperty(
@@ -727,6 +748,11 @@ pub const Surface = extern struct {
         // True if the current surface is a split, this is used to apply
         // unfocused-split-* options
         is_split: bool = false,
+        tile_theme_picking: bool = false,
+
+        /// bootty: The open tile theme picker (a child widget), or null.
+        /// Not a reference: the picker clears this when it closes.
+        tile_theme_picker: ?*gtk.Widget = null,
         is_split_binding: ?*gobject.Binding = null,
 
         action_group: ?*gio.SimpleActionGroup = null,
@@ -925,8 +951,21 @@ pub const Surface = extern struct {
         search_active: c_int,
         focused: c_int,
         is_split: c_int,
+        tile_theme_picking: c_int,
     ) callconv(.c) c_int {
-        return @intFromBool(search_active == 0 and focused == 0 and is_split != 0);
+        return @intFromBool(search_active == 0 and
+            focused == 0 and
+            is_split != 0 and
+            tile_theme_picking == 0);
+    }
+
+    /// bootty: Mark that the tile theme picker is open (or closed).
+    pub fn setTileThemePicking(self: *Self, value: bool) void {
+        const priv = self.private();
+        if (!value) priv.tile_theme_picker = null;
+        if (priv.tile_theme_picking == value) return;
+        priv.tile_theme_picking = value;
+        self.as(gobject.Object).notifyByPspec(properties.@"tile-theme-picking".impl.param_spec);
     }
 
     pub fn toggleFullscreen(self: *Self) void {
@@ -1539,8 +1578,11 @@ pub const Surface = extern struct {
     /// bootty: Show the tile theme dialog for this surface.
     pub fn promptTileTheme(self: *Self) void {
         if (self.core() == null) return;
+        // Only one picker at a time.
+        if (self.private().tile_theme_picking) return;
         const dialog = TileThemeDialog.new(self);
-        dialog.present(self.as(gtk.Widget));
+        dialog.present();
+        self.private().tile_theme_picker = dialog.as(gtk.Widget);
     }
 
     fn propTileFrame(
@@ -1571,7 +1613,7 @@ pub const Surface = extern struct {
         }
 
         const colors = tile_frame.Colors.fromConfig(config);
-        const focused = priv.focused;
+        const focused = priv.focused or priv.tile_theme_picking;
 
         // The focused tile has a solid border. An unfocused tile has a dim
         // border, so the focused tile is easy to see.
@@ -2009,6 +2051,13 @@ pub const Surface = extern struct {
         const priv = self.private();
 
         self.clearDesktopNotifications();
+
+        // bootty: Remove an open tile theme picker, because it is a child
+        // widget of this surface.
+        if (priv.tile_theme_picker) |picker| {
+            priv.tile_theme_picker = null;
+            picker.unparent();
+        }
 
         if (priv.config) |v| {
             v.unref();
@@ -4194,6 +4243,7 @@ pub const Surface = extern struct {
                 properties.@"title-override".impl,
                 properties.zoom.impl,
                 properties.@"is-split".impl,
+                properties.@"tile-theme-picking".impl,
                 properties.readonly.impl,
 
                 // For Gtk.Scrollable

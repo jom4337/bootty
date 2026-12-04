@@ -1,9 +1,11 @@
-//! bootty: A dialog to choose the tile theme of one surface. When the
+//! bootty: A popover to choose the tile theme of one surface. When the
 //! selection changes, the surface shows a preview of the theme. Enter (or a
-//! click) keeps the theme. Escape (or closing the dialog) restores the theme
-//! that the surface had before.
+//! click) keeps the theme. Escape (or a click outside the popover) restores
+//! the theme that the surface had before.
+//!
+//! This is a popover and not a modal dialog, because a modal dialog dims the
+//! window, and then the live preview is hard to see.
 const std = @import("std");
-const adw = @import("adw");
 const gdk = @import("gdk");
 const gio = @import("gio");
 const glib = @import("glib");
@@ -24,7 +26,7 @@ const log = std.log.scoped(.gtk_ghostty_tile_theme_dialog);
 pub const TileThemeDialog = extern struct {
     const Self = @This();
     parent_instance: Parent,
-    pub const Parent = adw.Dialog;
+    pub const Parent = gtk.Popover;
     pub const getGObjectType = gobject.ext.defineClass(Self, .{
         .name = "GhosttyTileThemeDialog",
         .instanceInit = &init,
@@ -80,6 +82,7 @@ pub const TileThemeDialog = extern struct {
             return self;
         };
         defer list.deinit();
+        log.debug("tile theme picker found themes count={}", .{list.names.len});
 
         var select: c_uint = 0;
         var buf: [256]u8 = undefined;
@@ -97,13 +100,58 @@ pub const TileThemeDialog = extern struct {
         return self;
     }
 
-    pub fn present(self: *Self, parent: *gtk.Widget) void {
+    /// Show the popover at the top right of the surface. The popover
+    /// becomes a child of the surface until it closes.
+    pub fn present(self: *Self) void {
         const priv = self.private();
-        self.as(adw.Dialog).present(parent);
+        const surface = priv.surface.get() orelse return;
+        defer surface.unref();
+
+        const widget = self.as(gtk.Widget);
+        const surface_widget = surface.as(gtk.Widget);
+        widget.setParent(surface_widget);
+
+        // Point at a spot near the top right corner. The popover is 320
+        // pixels wide and is centered on this spot, so most of the tile
+        // stays visible for the preview.
+        const width = surface_widget.getWidth();
+        const rect: gdk.Rectangle = .{
+            .f_x = @max(width - 180, 0),
+            .f_y = 4,
+            .f_width = 1,
+            .f_height = 1,
+        };
+        const popover = self.as(gtk.Popover);
+        popover.setPointingTo(&rect);
+
+        // The surface must look focused while the popover has the focus.
+        surface.setTileThemePicking(true);
+        popover.popup();
+        log.debug("tile theme picker opened visible={} source={} visible_rows={}", .{
+            widget.getVisible() != 0,
+            priv.source.as(gio.ListModel).getNItems(),
+            priv.model.as(gio.ListModel).getNItems(),
+        });
+        _ = priv.search.as(gtk.Widget).grabFocus();
+    }
+
+    /// Scroll to the selected theme when the popover is on the screen.
+    /// The list must have its size first, so this cannot happen in
+    /// `present`.
+    fn mapped(_: *gtk.Popover, self: *Self) callconv(.c) void {
+        _ = glib.idleAdd(scrollIdle, self.ref());
+    }
+
+    fn scrollIdle(ud: ?*anyopaque) callconv(.c) c_int {
+        const self: *Self = @ptrCast(@alignCast(ud orelse return 0));
+        defer self.unref();
+        const priv = self.private();
         const pos = priv.model.getSelected();
         if (pos != gtk.INVALID_LIST_POSITION) {
-            priv.view.scrollTo(pos, .{}, null);
+            priv.view.scrollTo(pos, .{ .focus = true, .select = true }, null);
         }
+        _ = priv.search.as(gtk.Widget).grabFocus();
+        return 0;
     }
 
     /// Apply the selected theme to the surface.
@@ -129,7 +177,7 @@ pub const TileThemeDialog = extern struct {
         const priv = self.private();
         self.applySelected();
         priv.committed = true;
-        _ = self.as(adw.Dialog).close();
+        self.as(gtk.Popover).popdown();
     }
 
     fn moveSelection(self: *Self, delta: i32) void {
@@ -166,7 +214,7 @@ pub const TileThemeDialog = extern struct {
 
     fn searchStopped(_: *gtk.SearchEntry, self: *Self) callconv(.c) void {
         // Escape: close without commit. `closed` restores the theme.
-        _ = self.as(adw.Dialog).close();
+        self.as(gtk.Popover).popdown();
     }
 
     fn searchKeyPressed(
@@ -186,9 +234,29 @@ pub const TileThemeDialog = extern struct {
         return 1;
     }
 
-    fn closed(_: *adw.Dialog, self: *Self) callconv(.c) void {
+    fn closed(_: *gtk.Popover, self: *Self) callconv(.c) void {
         const priv = self.private();
+        log.debug("tile theme picker closed committed={}", .{priv.committed});
         if (!priv.committed) self.applyTheme(priv.original);
+
+        if (priv.surface.get()) |surface| {
+            defer surface.unref();
+            surface.setTileThemePicking(false);
+            _ = surface.as(gtk.Widget).grabFocus();
+        }
+
+        // Remove the popover from the surface. GTK does not allow this
+        // inside the `closed` signal, so do it when GTK is idle. The
+        // reference keeps the popover alive until then.
+        _ = self.ref();
+        _ = glib.idleAdd(unparentIdle, self);
+    }
+
+    fn unparentIdle(ud: ?*anyopaque) callconv(.c) c_int {
+        const self: *Self = @ptrCast(@alignCast(ud orelse return 0));
+        self.as(gtk.Widget).unparent();
+        self.unref();
+        return 0;
     }
 
     //---------------------------------------------------------------
@@ -250,6 +318,7 @@ pub const TileThemeDialog = extern struct {
 
             // Template callbacks
             class.bindTemplateCallback("closed", &closed);
+            class.bindTemplateCallback("mapped", &mapped);
             class.bindTemplateCallback("search_stopped", &searchStopped);
             class.bindTemplateCallback("search_activated", &searchActivated);
             class.bindTemplateCallback("search_key_pressed", &searchKeyPressed);

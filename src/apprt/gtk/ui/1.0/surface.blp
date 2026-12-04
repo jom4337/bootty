@@ -221,7 +221,8 @@ Overlay terminal_page {
     reveal-child: bind $should_unfocused_split_be_shown(
       search_overlay.active,
       template.focused,
-      template.is-split
+      template.is-split,
+      template.tile-theme-picking
       ) as <bool>;
     transition-duration: 0;
     // This is all necessary so that the Revealer itself doesn't override
@@ -312,6 +313,7 @@ template $GhosttySurface: Adw.Bin {
   notify::config => $notify_config();
   notify::focused => $notify_tile_frame();
   notify::is-split => $notify_tile_frame();
+  notify::tile-theme-picking => $notify_tile_frame();
   notify::title => $notify_tile_frame();
   notify::title-override => $notify_tile_frame();
   notify::error => $notify_error();
@@ -395,6 +397,11 @@ menu context_menu_model {
       item {
         label: _("Change Title…");
         action: "surface.prompt-title";
+      }
+
+      item {
+        label: _("Change Tile Theme…");
+        action: "win.prompt-tile-theme";
       }
 
       item {

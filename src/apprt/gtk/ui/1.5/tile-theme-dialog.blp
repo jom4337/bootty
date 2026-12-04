@@ -1,33 +1,35 @@
 using Gtk 4.0;
-using Adw 1;
 
-template $GhosttyTileThemeDialog: Adw.Dialog {
-  title: _("Tile Theme");
-  content-width: 440;
-  content-height: 560;
-  focus-widget: search;
+// bootty: The tile theme picker. It is a popover on the tile, not a modal
+// dialog, so that the window is not dimmed and the live preview is easy to
+// see.
+template $GhosttyTileThemeDialog: Popover {
+  has-arrow: false;
+  autohide: true;
+  position: bottom;
   closed => $closed();
+  map => $mapped();
 
-  Adw.ToolbarView {
-    top-bar-style: flat;
+  child: Box {
+    orientation: vertical;
+    spacing: 6;
+    width-request: 320;
 
-    [top]
-    Adw.HeaderBar {
-      [title]
-      SearchEntry search {
-        hexpand: true;
-        placeholder-text: _("Search themes…");
-        stop-search => $search_stopped();
-        activate => $search_activated();
+    SearchEntry search {
+      hexpand: true;
+      placeholder-text: _("Search themes…");
+      stop-search => $search_stopped();
+      activate => $search_activated();
 
-        EventControllerKey {
-          key-pressed => $search_key_pressed();
-        }
+      EventControllerKey {
+        key-pressed => $search_key_pressed();
       }
     }
 
     ScrolledWindow {
       hscrollbar-policy: never;
+      min-content-height: 360;
+      max-content-height: 360;
 
       ListView view {
         single-click-activate: true;
@@ -48,7 +50,7 @@ template $GhosttyTileThemeDialog: Adw.Dialog {
         };
 
         styles [
-          "rich-list",
+          "navigation-sidebar",
         ]
 
         factory: BuilderListItemFactory {
@@ -62,5 +64,5 @@ template $GhosttyTileThemeDialog: Adw.Dialog {
         };
       }
     }
-  }
+  };
 }

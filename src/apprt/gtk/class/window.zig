@@ -407,6 +407,7 @@ pub const Window = extern struct {
             .init("new-tab", actionNewTab, null),
             .init("new-window", actionNewWindow, null),
             .init("prompt-surface-title", actionPromptSurfaceTitle, null),
+            .init("prompt-tile-theme", actionPromptTileTheme, null),
             .init("prompt-tab-title", actionPromptTabTitle, null),
             .init("prompt-context-tab-title", actionPromptContextTabTitle, null),
             .init("prompt-context-tab-color", actionPromptContextTabColor, null),
@@ -2168,6 +2169,15 @@ pub const Window = extern struct {
     fn promptTabColor(_: *Self, tab: *Tab) void {
         const dialog = TabColorDialog.new(tab);
         dialog.present(tab.as(gtk.Widget));
+    }
+
+    /// bootty: Open the tile theme picker for the active surface.
+    fn actionPromptTileTheme(
+        _: *gio.SimpleAction,
+        _: ?*glib.Variant,
+        self: *Window,
+    ) callconv(.c) void {
+        self.performBindingAction(.prompt_tile_theme);
     }
 
     fn actionPromptSurfaceTitle(
