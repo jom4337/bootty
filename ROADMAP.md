@@ -17,5 +17,6 @@ macOS version is complete.
 - **Linux installer:** A `.deb` package first, then an AppImage. Each
   must include the desktop file, the icons and the metainfo file from
   `dist/linux`.
-- **macOS installer:** A `.dmg` file.
-  Decide on code signing and notarization.
+- **macOS installer:** A `.dmg` file. No code signing and no
+  notarization. The install instructions must tell users how to open
+  an unsigned app the first time.
