@@ -1,5 +1,6 @@
 //! X11 window protocol implementation for the Ghostty GTK apprt.
 const std = @import("std");
+const build_config = @import("../../../build_config.zig");
 const builtin = @import("builtin");
 const Allocator = std.mem.Allocator;
 
@@ -42,9 +43,9 @@ pub const App = struct {
         const x11_program_name: [:0]const u8 = if (config.@"x11-instance-name") |pn|
             pn
         else if (builtin.mode == .debug)
-            "ghostty-debug"
+            build_config.app_dir_name ++ "-debug"
         else
-            "ghostty";
+            build_config.app_dir_name;
 
         // Set the X11 window class property (WM_CLASS) if we are on an X11
         // display.

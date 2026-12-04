@@ -10,7 +10,7 @@ pub const ftdetect =
     \\"
     \\" THIS FILE IS AUTO-GENERATED
     \\
-    \\au BufRead,BufNewFile */ghostty/config,*/*.ghostty/config,*/ghostty/themes/*,*.ghostty setf ghostty
+    \\au BufRead,BufNewFile */ghostty/config,*/*.ghostty/config,*/ghostty/themes/*,*/bootty/config,*/bootty/themes/*,*.ghostty setf ghostty
     \\
 ;
 pub const ftplugin =
@@ -32,7 +32,7 @@ pub const ftplugin =
     \\setlocal omnifunc=syntaxcomplete#Complete
     \\
     \\" Ask ghostty to explain config keywords
-    \\setlocal keywordprg=ghostty\ +explain-config
+    \\setlocal keywordprg=bootty\ +explain-config
     \\
     \\let b:undo_ftplugin = 'setl cms< isk< ofu< kp<'
     \\
@@ -54,7 +54,7 @@ pub const compiler =
     \\endif
     \\let current_compiler = "ghostty"
     \\
-    \\CompilerSet makeprg=ghostty\ +validate-config\ --config-file=%:S
+    \\CompilerSet makeprg=bootty\ +validate-config\ --config-file=%:S
     \\CompilerSet errorformat=%f:%l:%m,%m
     \\
 ;

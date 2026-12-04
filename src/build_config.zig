@@ -57,6 +57,12 @@ pub const i18n: bool = config.i18n;
 /// avoid it in Zig coe as much as possible.
 pub const bundle_id = "io.github.jom4337.bootty";
 
+/// bootty: The name of the program and of its folders: the configuration
+/// folder (for example `~/.config/bootty`), the state folder and the
+/// resources folder (for example `/usr/share/bootty`). This is different
+/// from Ghostty, so that bootty and Ghostty can be installed together.
+pub const app_dir_name = "bootty";
+
 /// True if we should have "slow" runtime safety checks. The initial motivation
 /// for this was terminal page/pagelist integrity checks. These were VERY
 /// slow but very thorough. But they made it so slow that the terminal couldn't
