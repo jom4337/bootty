@@ -270,6 +270,10 @@ pub const Window = extern struct {
         /// State and logic for windowing protocol for a window.
         winproto: winprotopkg.Window,
 
+        /// bootty: True while an idle resync of the window protocol state
+        /// (blur region) is scheduled.
+        resize_resync_pending: bool = false,
+
         /// Kind of hacky to have this but this lets us know if we've
         /// initialized any single surface yet. We need this because we
         /// gate default size on this so that we don't resize the window
@@ -1256,6 +1260,26 @@ pub const Window = extern struct {
                 .{err},
             );
         };
+
+        // bootty: GTK can change the window shadow (the surface transform)
+        // after this notification, in the next layout. Send the event again
+        // when GTK is idle, so the blur region uses the final layout.
+        const priv = self.private();
+        if (!priv.resize_resync_pending) {
+            priv.resize_resync_pending = true;
+            _ = glib.idleAdd(resizeResyncIdle, self.ref());
+        }
+    }
+
+    fn resizeResyncIdle(ud: ?*anyopaque) callconv(.c) c_int {
+        const self: *Self = @ptrCast(@alignCast(ud orelse return 0));
+        defer self.unref();
+        const priv = self.private();
+        priv.resize_resync_pending = false;
+        priv.winproto.resizeEvent() catch |err| {
+            log.warn("winproto resize event failed error={}", .{err});
+        };
+        return 0;
     }
 
     fn toplevelComputeSize(
@@ -1519,6 +1543,16 @@ pub const Window = extern struct {
                 propGdkSurfaceDims,
                 self,
                 .{ .detail = "height" },
+            );
+            // bootty: Tiling, snapping and similar state changes can change
+            // the window shadow (and so the blur region) without a change
+            // of the surface size.
+            _ = gobject.Object.signals.notify.connect(
+                gdk_surface,
+                *Self,
+                propGdkSurfaceDims,
+                self,
+                .{ .detail = "state" },
             );
             // Connect after GTK's compute-size handler so our size wins.
             if (gobject.ext.cast(gdk.Toplevel, gdk_surface)) |toplevel| {

@@ -1,6 +1,7 @@
 const BlurRegion = @This();
 const std = @import("std");
 const Allocator = std.mem.Allocator;
+const log = std.log.scoped(.gtk_blur_region);
 
 const gobject = @import("gobject");
 const gdk = @import("gdk");
@@ -71,13 +72,30 @@ pub fn calcForWindow(
         break :off .{ @intFromFloat(x), @intFromFloat(y) };
     };
 
-    var width = @as(Pos, surface.getWidth());
-    var height = @as(Pos, surface.getHeight());
+    // bootty: Use the size of the window widget, which is the visible
+    // window without the CSD shadow. The old code took the surface size
+    // minus two times the left/top offset, which is wrong when the shadow
+    // is not the same on all sides (for example a window that the
+    // compositor tiles on some edges). Then part of the window was not
+    // blurred.
+    const widget = window.as(gtk.Widget);
+    var width = @as(Pos, widget.getWidth());
+    var height = @as(Pos, widget.getHeight());
 
-    // Trim off the offsets. Be careful not to get negative.
-    width -= x * 2;
-    height -= y * 2;
+    // Keep the 1 pixel CSD inset on the right and bottom too.
+    if (csd) {
+        width -= 2;
+        height -= 2;
+    }
+
+    // Never go past the surface.
+    width = @min(width, @as(Pos, surface.getWidth()) - x);
+    height = @min(height, @as(Pos, surface.getHeight()) - y);
     if (width <= 0 or height <= 0) return .empty;
+    log.debug("blur region x={} y={} width={} height={} surface={}x{}", .{
+        x,                  y,                   width, height,
+        surface.getWidth(), surface.getHeight(),
+    });
 
     // Empirically determined.
     const are_corners_rounded = rounded: {
