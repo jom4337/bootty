@@ -771,6 +771,9 @@ extension Ghostty {
             case GHOSTTY_ACTION_COPY_TITLE_TO_CLIPBOARD:
                 return copyTitleToClipboard(app, target: target)
 
+            case GHOSTTY_ACTION_PROMPT_TILE_THEME:
+                return promptTileTheme(app, target: target)
+
             default:
                 Ghostty.logger.warning("unknown action action=\(action.tag.rawValue, privacy: .public)")
                 return false
@@ -1886,6 +1889,23 @@ extension Ghostty {
                 return true
 
             default:
+                return false
+            }
+        }
+
+        /// bootty: Show the tile theme picker for the target surface.
+        private static func promptTileTheme(
+            _ app: ghostty_app_t,
+            target: ghostty_target_s) -> Bool {
+            switch target.tag {
+            case GHOSTTY_TARGET_SURFACE:
+                guard let surface = target.target.surface else { return false }
+                guard let surfaceView = self.surfaceView(from: surface) else { return false }
+                surfaceView.promptTileTheme()
+                return true
+
+            default:
+                Ghostty.logger.warning("prompt_tile_theme does nothing with an app target")
                 return false
             }
         }

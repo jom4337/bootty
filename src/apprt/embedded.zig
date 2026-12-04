@@ -2027,6 +2027,55 @@ pub const CAPI = struct {
         return .fromSlice(copy);
     }
 
+    /// bootty: Returns the name of the tile theme of the surface, or an
+    /// empty string if the surface has no tile theme. The returned string
+    /// must be freed by the caller via ghostty_string_free.
+    export fn ghostty_surface_tile_theme(surface: *Surface) String {
+        const name = surface.core_surface.getTileTheme() orelse return .empty;
+        const copy = global.alloc().dupeSentinel(u8, name, 0) catch |err| {
+            log.err("error allocating tile theme name err={}", .{err});
+            return .empty;
+        };
+        return .fromSlice(copy);
+    }
+
+    /// bootty: Set the tile theme of the surface. An empty name removes
+    /// the tile theme, so the surface uses the configured colors again.
+    /// Returns false if the theme could not be set.
+    export fn ghostty_surface_set_tile_theme(
+        surface: *Surface,
+        name_ptr: ?[*]const u8,
+        name_len: usize,
+    ) bool {
+        const name: ?[]const u8 = if (name_ptr) |p|
+            (if (name_len == 0) null else p[0..name_len])
+        else
+            null;
+        surface.core_surface.setTileTheme(name) catch |err| {
+            log.warn("error setting tile theme err={}", .{err});
+            return false;
+        };
+        return true;
+    }
+
+    /// bootty: Returns the names of all available themes, sorted, with one
+    /// name on each line. The returned string must be freed by the caller
+    /// via ghostty_string_free.
+    export fn ghostty_tile_theme_list() String {
+        const alloc = global.alloc();
+        var list = configpkg.tile_theme.listAll(alloc) catch |err| {
+            log.warn("error listing tile themes err={}", .{err});
+            return .empty;
+        };
+        defer list.deinit();
+
+        const joined = std.mem.joinZ(alloc, "\n", list.names) catch |err| {
+            log.err("error allocating tile theme list err={}", .{err});
+            return .empty;
+        };
+        return .fromSlice(joined);
+    }
+
     /// Update the color scheme of the surface.
     export fn ghostty_surface_set_color_scheme(surface: *Surface, scheme_raw: c_int) void {
         const scheme = std.enums.fromInt(apprt.ColorScheme, scheme_raw) orelse return;
