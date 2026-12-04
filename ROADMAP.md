@@ -14,8 +14,8 @@ README.md is the upstream Ghostty roadmap. It does not track bootty work.
 We need installers for Linux and macOS. Start this work after the
 macOS version is complete.
 
-- **Linux installer:** Select the package formats. The package must
-  install the desktop file, the icons and the metainfo file from
+- **Linux installer:** A `.deb` package first, then an AppImage. Each
+  must include the desktop file, the icons and the metainfo file from
   `dist/linux`.
 - **macOS installer:** A `.dmg` file.
   Decide on code signing and notarization.
