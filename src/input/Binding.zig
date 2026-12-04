@@ -617,6 +617,38 @@ pub const Action = union(enum) {
     /// If the title is empty, the surface title is reset to an empty title.
     set_surface_title: []const u8,
 
+    /// bootty: Set the color theme of the focused tile (split) only.
+    /// Other tiles keep their colors. The value is a theme name, as
+    /// shown by `ghostty +list-themes`, or an absolute path to a theme
+    /// file. An empty value removes the tile theme, and the tile uses
+    /// the colors from the configuration again.
+    ///
+    /// Only the colors of the theme apply: `palette`, `background`,
+    /// `foreground`, `cursor-color`, `cursor-text`, `selection-foreground`,
+    /// `selection-background` and `bold-color`.
+    ///
+    /// For example, `set_tile_theme:Dracula`.
+    set_tile_theme: []const u8,
+
+    /// bootty: Change the color theme of the focused tile to a different
+    /// theme from `tile-theme-cycle`. If `tile-theme-cycle` is empty, all
+    /// available themes are used.
+    ///
+    /// Valid values:
+    ///
+    ///   - `next` (default)
+    ///   - `previous`
+    ///   - `random`
+    cycle_tile_theme: CycleTileTheme,
+
+    /// bootty: Open a searchable list of themes for the focused tile.
+    /// When you move through the list, the tile shows a preview of each
+    /// theme. Press Enter to keep the theme. Press Escape to go back to
+    /// the previous theme.
+    ///
+    /// Only implemented on Linux.
+    prompt_tile_theme,
+
     /// Set the title for the current focused tab.
     ///
     /// If the title is empty, the tab title override is cleared.
@@ -1074,6 +1106,14 @@ pub const Action = union(enum) {
         pub const default: SplitDirection = .auto;
     };
 
+    pub const CycleTileTheme = enum {
+        next,
+        previous,
+        random,
+
+        pub const default: CycleTileTheme = .next;
+    };
+
     pub const SplitFocusDirection = enum {
         previous,
         next,
@@ -1424,6 +1464,9 @@ pub const Action = union(enum) {
             .prompt_tab_title,
             .prompt_window_title,
             .set_surface_title,
+            .set_tile_theme,
+            .cycle_tile_theme,
+            .prompt_tile_theme,
             .set_tab_title,
             .set_window_title,
             .clear_screen,
@@ -4944,4 +4987,24 @@ test "set: formatEntries leaf_chained with text action" {
         \\
     ;
     try testing.expectEqualStrings(expected, output.written());
+}
+
+test "parse: bootty tile theme actions" {
+    const testing = std.testing;
+    {
+        const binding = try parseSingle("a=set_tile_theme:Gruvbox Dark");
+        try testing.expectEqualStrings("Gruvbox Dark", binding.action.set_tile_theme);
+    }
+    {
+        const binding = try parseSingle("a=cycle_tile_theme");
+        try testing.expectEqual(Action.CycleTileTheme.next, binding.action.cycle_tile_theme);
+    }
+    {
+        const binding = try parseSingle("a=cycle_tile_theme:random");
+        try testing.expectEqual(Action.CycleTileTheme.random, binding.action.cycle_tile_theme);
+    }
+    {
+        const binding = try parseSingle("a=prompt_tile_theme");
+        try testing.expect(binding.action == .prompt_tile_theme);
+    }
 }

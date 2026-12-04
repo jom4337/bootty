@@ -16,61 +16,74 @@ Overlay terminal_page {
   focusable: false;
   focus-on-click: false;
 
+  // bootty: The outer box holds the tile title bar above the terminal.
   child: Box {
+    orientation: vertical;
     hexpand: true;
     vexpand: true;
 
-    GraphicsOffload graphics_offload {
+    $GhosttyTileTitleBar tile_title_bar {
+      visible: false;
+      hexpand: true;
+      accessible-role: presentation;
+    }
+
+    Box {
       hexpand: true;
       vexpand: true;
-      enabled: enabled;
 
-      child: $GhosttyRenderSurface render_surface {
-        realize => $render_surface_realize();
-        unrealize => $render_surface_unrealize();
-        map => $render_surface_map();
-        unmap => $render_surface_unmap();
-        resize => $render_surface_resize();
-        present => $render_surface_present();
+      GraphicsOffload graphics_offload {
         hexpand: true;
         vexpand: true;
-        focusable: false;
-        focus-on-click: false;
-        // The terminal's text is exposed by GhosttySurface itself; the
-        // pixels have nothing to add for assistive technologies.
-        accessible-role: presentation;
-      };
-    }
+        enabled: enabled;
 
-    PopoverMenu context_menu {
-      closed => $context_menu_closed();
-      menu-model: context_menu_model;
-      flags: nested;
-      halign: start;
-      has-arrow: false;
-    }
+        child: $GhosttyRenderSurface render_surface {
+          realize => $render_surface_realize();
+          unrealize => $render_surface_unrealize();
+          map => $render_surface_map();
+          unmap => $render_surface_unmap();
+          resize => $render_surface_resize();
+          present => $render_surface_present();
+          hexpand: true;
+          vexpand: true;
+          focusable: false;
+          focus-on-click: false;
+          // The terminal's text is exposed by GhosttySurface itself; the
+          // pixels have nothing to add for assistive technologies.
+          accessible-role: presentation;
+        };
+      }
 
-    EventControllerScroll {
-      scroll => $scroll_vertical();
-      scroll-begin => $scroll_vertical_begin();
-      scroll-end => $scroll_vertical_end();
-      flags: vertical;
-    }
+      PopoverMenu context_menu {
+        closed => $context_menu_closed();
+        menu-model: context_menu_model;
+        flags: nested;
+        halign: start;
+        has-arrow: false;
+      }
 
-    EventControllerScroll {
-      scroll => $scroll_horizontal();
-      flags: horizontal;
-    }
+      EventControllerScroll {
+        scroll => $scroll_vertical();
+        scroll-begin => $scroll_vertical_begin();
+        scroll-end => $scroll_vertical_end();
+        flags: vertical;
+      }
 
-    EventControllerMotion {
-      motion => $mouse_motion();
-      leave => $mouse_leave();
-    }
+      EventControllerScroll {
+        scroll => $scroll_horizontal();
+        flags: horizontal;
+      }
 
-    GestureClick {
-      pressed => $mouse_down();
-      released => $mouse_up();
-      button: 0;
+      EventControllerMotion {
+        motion => $mouse_motion();
+        leave => $mouse_leave();
+      }
+
+      GestureClick {
+        pressed => $mouse_down();
+        released => $mouse_up();
+        button: 0;
+      }
     }
   };
 
@@ -228,6 +241,13 @@ Overlay terminal_page {
   }
 
   [overlay]
+  // bootty: A colored border in the colors of the tile theme.
+  $GhosttyTileBorder tile_border {
+    visible: false;
+    accessible-role: presentation;
+  }
+
+  [overlay]
   CenterBox drag_handle {
     halign: fill;
     valign: start;
@@ -290,6 +310,10 @@ template $GhosttySurface: Adw.Bin {
   ]
 
   notify::config => $notify_config();
+  notify::focused => $notify_tile_frame();
+  notify::is-split => $notify_tile_frame();
+  notify::title => $notify_tile_frame();
+  notify::title-override => $notify_tile_frame();
   notify::error => $notify_error();
   notify::mouse-hover-url => $notify_mouse_hover_url();
   notify::mouse-hidden => $notify_mouse_hidden();

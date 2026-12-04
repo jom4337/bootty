@@ -174,6 +174,11 @@ selection_scroll_active: bool = false,
 /// always enabled in this state.
 readonly: bool = false,
 
+/// bootty: The name of the tile theme of this surface, or null. A tile theme
+/// gives this surface its own colors. See `configpkg.tile_theme`. Allocated
+/// with `alloc`.
+tile_theme: ?[:0]const u8 = null,
+
 /// Used to send notifications that long running commands have finished.
 /// Requires that shell integration be active. Should represent a nanosecond
 /// precision timestamp. It does not necessarily need to correspond to the
@@ -313,6 +318,7 @@ const DerivedConfig = struct {
     clipboard_paste_protection: bool,
     clipboard_paste_bracketed_safe: bool,
     clipboard_codepoint_map: configpkg.Config.RepeatableClipboardCodepointMap,
+    tile_theme_cycle: []const [:0]const u8,
     copy_on_select: configpkg.CopyOnSelect,
     right_click_action: configpkg.RightClickAction,
     middle_click_action: configpkg.MiddleClickAction,
@@ -394,6 +400,12 @@ const DerivedConfig = struct {
             .clipboard_paste_protection = config.@"clipboard-paste-protection",
             .clipboard_paste_bracketed_safe = config.@"clipboard-paste-bracketed-safe",
             .clipboard_codepoint_map = try config.@"clipboard-codepoint-map".clone(alloc),
+            .tile_theme_cycle = tile_theme_cycle: {
+                const src = config.@"tile-theme-cycle".list.items;
+                const dst = try alloc.alloc([:0]const u8, src.len);
+                for (src, dst) |v, *d| d.* = try alloc.dupeSentinel(u8, v, 0);
+                break :tile_theme_cycle dst;
+            },
             .copy_on_select = config.@"copy-on-select",
             .right_click_action = config.@"right-click-action",
             .middle_click_action = config.@"middle-click-action",
@@ -494,13 +506,28 @@ pub fn init(
 
     // We want a config pointer for everything so we get that either
     // based on our conditional state or the original config.
-    const config: *const configpkg.Config = if (config_) |*c| config: {
+    const config_cond: *const configpkg.Config = if (config_) |*c| config: {
         // We want to preserve our original working directory. We
         // don't need to dupe memory here because termio will derive
         // it. We preserve this so directory inheritance works.
         c.@"working-directory" = config_original.@"working-directory";
         break :config c;
     } else config_original;
+
+    // bootty: Choose the tile theme for a new surface and apply it.
+    var tile_theme_name: ?[:0]const u8 = try initialTileTheme(alloc, app, config_cond);
+    errdefer if (tile_theme_name) |v| alloc.free(v);
+    var tile_config_: ?configpkg.Config = if (tile_theme_name) |name|
+        configpkg.tile_theme.apply(alloc, config_cond, name) catch |err| tile: {
+            log.warn("failed to apply tile theme name={s} err={}", .{ name, err });
+            alloc.free(name);
+            tile_theme_name = null;
+            break :tile null;
+        }
+    else
+        null;
+    defer if (tile_config_) |*c| c.deinit();
+    const config: *const configpkg.Config = if (tile_config_) |*c| c else config_cond;
 
     // Get our configuration
     var derived_config = try DerivedConfig.init(alloc, config);
@@ -621,6 +648,7 @@ pub fn init(
             }
         },
         .alloc = alloc,
+        .tile_theme = tile_theme_name,
         .app = app,
         .rt_app = rt_app,
         .rt_surface = rt_surface,
@@ -874,6 +902,7 @@ pub fn deinit(self: *Surface) void {
     if (self.renderer_state.preedit) |p| self.alloc.free(p.codepoints);
     self.alloc.destroy(self.renderer_state.mutex);
     self.config.deinit();
+    if (self.tile_theme) |v| self.alloc.free(v);
 
     log.info("surface closed id={x}", .{self.id});
 }
@@ -1800,6 +1829,72 @@ fn notifyConfigConditionalState(self: *Surface) void {
     };
 }
 
+/// bootty: Return the tile theme for a new surface, as set by the
+/// `tile-theme-new` configuration. The caller owns the returned memory.
+fn initialTileTheme(
+    alloc: Allocator,
+    app: *App,
+    config: *const configpkg.Config,
+) Allocator.Error!?[:0]const u8 {
+    switch (config.@"tile-theme-new") {
+        .none => return null,
+
+        .inherit => {
+            const prev = app.focusedSurface() orelse return null;
+            const name = prev.tile_theme orelse return null;
+            return try alloc.dupeSentinel(u8, name, 0);
+        },
+
+        .cycle, .random => |mode| {
+            var list = try configpkg.tile_theme.cycleList(
+                alloc,
+                config.@"tile-theme-cycle".list.items,
+            );
+            defer list.deinit();
+            if (list.names.len == 0) return null;
+
+            const name = switch (mode) {
+                .cycle => cycle: {
+                    const i = app.tile_theme_counter % list.names.len;
+                    app.tile_theme_counter +%= 1;
+                    break :cycle list.names[i];
+                },
+                .random => configpkg.tile_theme.pick(&list, null, .random).?,
+                else => unreachable,
+            };
+            return try alloc.dupeSentinel(u8, name, 0);
+        },
+    }
+}
+
+/// bootty: Return the name of the tile theme of this surface, or null.
+pub fn getTileTheme(self: *const Surface) ?[:0]const u8 {
+    return self.tile_theme;
+}
+
+/// bootty: Set the tile theme of this surface. Null removes the tile theme.
+/// The new colors apply immediately. Other surfaces do not change.
+pub fn setTileTheme(self: *Surface, name: ?[]const u8) !void {
+    // No change, nothing to do.
+    if (self.tile_theme == null and name == null) return;
+    if (self.tile_theme) |old| if (name) |new| {
+        if (std.mem.eql(u8, old, new)) return;
+    };
+
+    const new: ?[:0]const u8 = if (name) |v| try self.alloc.dupeSentinel(u8, v, 0) else null;
+    if (self.tile_theme) |old| self.alloc.free(old);
+    self.tile_theme = new;
+
+    // Ask the apprt to send our configuration to us again. A soft reload
+    // does not read the configuration files again. updateConfig then
+    // applies the new tile theme.
+    _ = try self.rt_app.performAction(
+        .{ .surface = self },
+        .reload_config,
+        .{ .soft = true },
+    );
+}
+
 /// Update our configuration at runtime. This can be called by the apprt
 /// to set a surface-specific configuration that differs from the app
 /// or other surfaces.
@@ -1819,7 +1914,19 @@ pub fn updateConfig(
 
     // We want a config pointer for everything so we get that either
     // based on our conditional state or the original config.
-    const config: *const configpkg.Config = if (config_) |*c| c else original;
+    const config_cond: *const configpkg.Config = if (config_) |*c| c else original;
+
+    // bootty: Apply our tile theme on top of the configuration. If the
+    // theme cannot be loaded, we use the configuration without it.
+    var tile_config_: ?configpkg.Config = if (self.tile_theme) |name|
+        configpkg.tile_theme.apply(self.alloc, config_cond, name) catch |err| tile: {
+            log.warn("failed to apply tile theme name={s} err={}", .{ name, err });
+            break :tile null;
+        }
+    else
+        null;
+    defer if (tile_config_) |*c| c.deinit();
+    const config: *const configpkg.Config = if (tile_config_) |*c| c else config_cond;
 
     // Update our new derived config immediately
     const derived = DerivedConfig.init(self.alloc, config) catch |err| {
@@ -5348,6 +5455,35 @@ pub fn performBindingAction(self: *Surface, action: input.Binding.Action) !bool 
                 .{ .title = title },
             );
         },
+
+        .set_tile_theme => |v| try self.setTileTheme(if (v.len == 0) null else v),
+
+        .cycle_tile_theme => |direction| {
+            var list = try configpkg.tile_theme.cycleList(
+                self.alloc,
+                self.config.tile_theme_cycle,
+            );
+            defer list.deinit();
+            const name = configpkg.tile_theme.pick(
+                &list,
+                self.tile_theme,
+                switch (direction) {
+                    .next => .next,
+                    .previous => .previous,
+                    .random => .random,
+                },
+            ) orelse {
+                log.warn("no themes found for cycle_tile_theme", .{});
+                return false;
+            };
+            try self.setTileTheme(name);
+        },
+
+        .prompt_tile_theme => return try self.rt_app.performAction(
+            .{ .surface = self },
+            .prompt_tile_theme,
+            {},
+        ),
 
         .clear_screen => {
             // This is a duplicate of some of the logic in termio.clearScreen

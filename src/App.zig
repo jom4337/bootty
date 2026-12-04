@@ -73,6 +73,9 @@ config_conditional_state: configpkg.ConditionalState,
 /// if they are the first surface.
 first: bool = true,
 
+/// bootty: Counts new surfaces for `tile-theme-new = cycle`.
+tile_theme_counter: usize = 0,
+
 pub const CreateError = Allocator.Error || font.SharedGridSet.InitError;
 
 /// Create a new app instance. This returns a stable pointer to the app

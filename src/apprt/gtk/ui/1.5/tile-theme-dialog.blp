@@ -1,0 +1,66 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GhosttyTileThemeDialog: Adw.Dialog {
+  title: _("Tile Theme");
+  content-width: 440;
+  content-height: 560;
+  focus-widget: search;
+  closed => $closed();
+
+  Adw.ToolbarView {
+    top-bar-style: flat;
+
+    [top]
+    Adw.HeaderBar {
+      [title]
+      SearchEntry search {
+        hexpand: true;
+        placeholder-text: _("Search themes…");
+        stop-search => $search_stopped();
+        activate => $search_activated();
+
+        EventControllerKey {
+          key-pressed => $search_key_pressed();
+        }
+      }
+    }
+
+    ScrolledWindow {
+      hscrollbar-policy: never;
+
+      ListView view {
+        single-click-activate: true;
+        activate => $row_activated();
+
+        model: SingleSelection model {
+          autoselect: true;
+          notify::selected-item => $selected_changed();
+
+          model: FilterListModel {
+            filter: StringFilter {
+              expression: expr item as <StringObject>.string;
+              search: bind search.text;
+            };
+
+            model: StringList source {};
+          };
+        };
+
+        styles [
+          "rich-list",
+        ]
+
+        factory: BuilderListItemFactory {
+          template ListItem {
+            child: Label {
+              halign: start;
+              ellipsize: end;
+              label: bind template.item as <StringObject>.string;
+            };
+          }
+        };
+      }
+    }
+  }
+}

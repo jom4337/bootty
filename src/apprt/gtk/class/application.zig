@@ -768,6 +768,8 @@ pub const Application = extern struct {
 
             .prompt_title => return Action.promptTitle(target, value),
 
+            .prompt_tile_theme => return Action.promptTileTheme(target),
+
             .quit => self.quit(),
 
             .quit_timer => try Action.quitTimer(self, value),
@@ -2770,6 +2772,17 @@ const Action = struct {
                 break :surface true;
             },
         };
+    }
+
+    /// bootty: Show the tile theme dialog for the target surface.
+    pub fn promptTileTheme(target: apprt.Target) bool {
+        switch (target) {
+            .app => return false,
+            .surface => |v| {
+                v.rt_surface.surface.promptTileTheme();
+                return true;
+            },
+        }
     }
 
     pub fn promptTitle(target: apprt.Target, value: apprt.action.PromptTitle) bool {

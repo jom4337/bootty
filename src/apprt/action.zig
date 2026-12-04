@@ -367,6 +367,11 @@ pub const Action = union(Key) {
     /// Set the application window theme for this session.
     set_window_theme: WindowTheme,
 
+    /// bootty: Show a list of themes so that the user can choose a
+    /// tile theme for the target surface. The apprt applies the choice
+    /// with the `set_tile_theme` binding action on that surface.
+    prompt_tile_theme,
+
     /// Sync with: ghostty_action_tag_e
     pub const Key = enum(c_int) {
         quit,
@@ -440,6 +445,7 @@ pub const Action = union(Key) {
         move_tab_to_new_window,
         resize_window,
         set_window_theme,
+        prompt_tile_theme,
 
         test "ghostty.h Action.Key" {
             try lib.checkGhosttyHEnum(Key, "GHOSTTY_ACTION_");

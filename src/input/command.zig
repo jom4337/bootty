@@ -238,6 +238,36 @@ fn actionCommands(action: Action.Key) []const Command {
             .description = i18n.N_("Reset the font size to the default."),
         }},
 
+        .set_tile_theme => comptime &.{.{
+            .action = .{ .set_tile_theme = "" },
+            .title = i18n.N_("Tile: Reset Theme"),
+            .description = i18n.N_("Remove the theme of this tile and use the configured colors."),
+        }},
+
+        .cycle_tile_theme => comptime &.{
+            .{
+                .action = .{ .cycle_tile_theme = .next },
+                .title = i18n.N_("Tile: Next Theme"),
+                .description = i18n.N_("Change this tile to the next theme in the list."),
+            },
+            .{
+                .action = .{ .cycle_tile_theme = .previous },
+                .title = i18n.N_("Tile: Previous Theme"),
+                .description = i18n.N_("Change this tile to the previous theme in the list."),
+            },
+            .{
+                .action = .{ .cycle_tile_theme = .random },
+                .title = i18n.N_("Tile: Random Theme"),
+                .description = i18n.N_("Change this tile to a random theme from the list."),
+            },
+        },
+
+        .prompt_tile_theme => comptime &.{.{
+            .action = .prompt_tile_theme,
+            .title = i18n.N_("Tile: Choose Theme…"),
+            .description = i18n.N_("Choose a theme for this tile from a list, with a live preview."),
+        }},
+
         .clear_screen => comptime &.{.{
             .action = .clear_screen,
             .title = i18n.N_("Clear Screen"),

@@ -40,6 +40,10 @@ const InspectorWindow = @import("inspector_window.zig").InspectorWindow;
 const SplitTree = @import("split_tree.zig").SplitTree;
 const SurfaceScrolledWindow = @import("surface_scrolled_window.zig").SurfaceScrolledWindow;
 const RenderSurface = @import("render_surface.zig").RenderSurface;
+const tile_frame = @import("tile_frame.zig");
+const TileBorder = tile_frame.TileBorder;
+const TileTitleBar = tile_frame.TileTitleBar;
+const TileThemeDialog = @import("tile_theme_dialog.zig").TileThemeDialog;
 const i18n = @import("../../../os/i18n.zig");
 const global = @import("../../../global.zig");
 const Overrides = @import("Overrides.zig");
@@ -751,6 +755,8 @@ pub const Surface = extern struct {
         progress_bar_overlay: *gtk.ProgressBar,
         error_page: *adw.StatusPage,
         terminal_page: *gtk.Overlay,
+        tile_title_bar: *TileTitleBar,
+        tile_border: *TileBorder,
 
         /// The context for this surface (window, tab, or split)
         context: apprt.surface.NewSurfaceContext = .window,
@@ -1528,6 +1534,78 @@ pub const Surface = extern struct {
         );
 
         dialog.present(self.as(gtk.Widget));
+    }
+
+    /// bootty: Show the tile theme dialog for this surface.
+    pub fn promptTileTheme(self: *Self) void {
+        if (self.core() == null) return;
+        const dialog = TileThemeDialog.new(self);
+        dialog.present(self.as(gtk.Widget));
+    }
+
+    fn propTileFrame(
+        self: *Self,
+        _: *gobject.ParamSpec,
+        _: ?*anyopaque,
+    ) callconv(.c) void {
+        self.syncTileFrame();
+    }
+
+    /// bootty: Update the tile border and the tile title bar from the
+    /// configuration (which has the tile theme), the focus and the title.
+    fn syncTileFrame(self: *Self) void {
+        const priv = self.private();
+        const config = if (priv.config) |c| c.get() else return;
+
+        const show = switch (config.@"tile-decoration") {
+            .never => false,
+            .splits => priv.is_split,
+            .always => true,
+        };
+
+        const show_title = show and config.@"tile-title-bar";
+        priv.tile_title_bar.as(gtk.Widget).setVisible(@intFromBool(show_title));
+        if (!show) {
+            priv.tile_border.update(tile_frame.rgba(config.background, 0), 0);
+            return;
+        }
+
+        const colors = tile_frame.Colors.fromConfig(config);
+        const focused = priv.focused;
+
+        // The focused tile has a solid border. An unfocused tile has a dim
+        // border, so the focused tile is easy to see.
+        priv.tile_border.update(
+            tile_frame.rgba(colors.accent, if (focused) 1.0 else 0.35),
+            @floatFromInt(config.@"tile-border-width"),
+        );
+
+        if (show_title) {
+            const theme: ?[:0]const u8 = if (self.core()) |cs| cs.getTileTheme() else null;
+            const title: [:0]const u8 = self.getEffectiveTitle() orelse "";
+
+            var buf: [512]u8 = undefined;
+            const text: [:0]const u8 = if (theme) |t|
+                std.fmt.bufPrintSentinel(&buf, "{s}  ·  {s}", .{ title, t }, 0) catch title
+            else
+                title;
+
+            if (focused) {
+                priv.tile_title_bar.update(
+                    tile_frame.rgba(colors.accent, 1.0),
+                    colors.background,
+                    true,
+                    text,
+                );
+            } else {
+                priv.tile_title_bar.update(
+                    tile_frame.rgba(tile_frame.mix(colors.background, colors.accent, 0.25), 1.0),
+                    colors.foreground,
+                    false,
+                    text,
+                );
+            }
+        }
     }
 
     /// Scale x/y by the GDK device scale.
@@ -2468,6 +2546,9 @@ pub const Surface = extern struct {
 
         // window-padding-x, window-padding-y
         self.syncSplitMinSize();
+
+        // bootty: tile border and title bar
+        self.syncTileFrame();
 
         // resize-overlay-duration
         {
@@ -4009,6 +4090,8 @@ pub const Surface = extern struct {
             gobject.ext.ensureType(SearchOverlay);
             gobject.ext.ensureType(KeyStateOverlay);
             gobject.ext.ensureType(ChildExited);
+            gobject.ext.ensureType(TileBorder);
+            gobject.ext.ensureType(TileTitleBar);
 
             gtk.WidgetClass.setAccessibleRole(class.as(gtk.Widget.Class), .terminal);
 
@@ -4038,6 +4121,8 @@ pub const Surface = extern struct {
             class.bindTemplateChildPrivate("surface_drop_target", .{});
             class.bindTemplateChildPrivate("drag_handle", .{});
             class.bindTemplateChildPrivate("drop_overlay", .{});
+            class.bindTemplateChildPrivate("tile_title_bar", .{});
+            class.bindTemplateChildPrivate("tile_border", .{});
             class.bindTemplateChildPrivate("im_context", .{});
 
             // Template Callbacks
@@ -4068,6 +4153,7 @@ pub const Surface = extern struct {
             class.bindTemplateCallback("child_exited_close", &childExitedClose);
             class.bindTemplateCallback("context_menu_closed", &contextMenuClosed);
             class.bindTemplateCallback("notify_config", &propConfig);
+            class.bindTemplateCallback("notify_tile_frame", &propTileFrame);
             class.bindTemplateCallback("notify_error", &propError);
             class.bindTemplateCallback("notify_mouse_hover_url", &propMouseHoverUrl);
             class.bindTemplateCallback("notify_mouse_hidden", &propMouseHidden);
