@@ -1,0 +1,3 @@
+# bootty
+
+<Fork of ghostty>
