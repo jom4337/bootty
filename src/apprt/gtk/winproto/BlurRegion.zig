@@ -60,7 +60,7 @@ pub fn calcForWindow(
     // Please, GNOME, stop this nonsense of making a window ~30% bigger
     // internally than how they really are just for your shadows and
     // rounded corners and all that fluff. Please. I beg of you.
-    const x: Pos, const y: Pos = off: {
+    const x0: Pos, const y0: Pos = off: {
         var x: f64 = 0;
         var y: f64 = 0;
         native.getSurfaceTransform(&x, &y);
@@ -71,6 +71,14 @@ pub fn calcForWindow(
         }
         break :off .{ @intFromFloat(x), @intFromFloat(y) };
     };
+    // bootty: COSMIC reads the blur region relative to the window
+    // geometry (the visible window), not to the surface with its CSD
+    // shadow. With the shadow offset the region moved right and down,
+    // and a strip on the left of the window was not blurred.
+    const x: Pos, const y: Pos = if (!to_device_coordinates and isCosmic())
+        .{ 0, 0 }
+    else
+        .{ x0, y0 };
 
     // bootty: Use the size of the window widget, which is the visible
     // window without the CSD shadow. The old code took the surface size
@@ -136,6 +144,11 @@ pub fn calcForWindow(
     }
 
     return .{ .slices = new_slices };
+}
+
+fn isCosmic() bool {
+    const desktop = std.c.getenv("XDG_CURRENT_DESKTOP") orelse return false;
+    return std.mem.indexOf(u8, std.mem.span(desktop), "COSMIC") != null;
 }
 
 /// Whether two sets of blur regions are equal.
