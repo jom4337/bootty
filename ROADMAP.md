@@ -17,5 +17,5 @@ macOS version is complete.
 - **Linux installer:** Select the package formats. The package must
   install the desktop file, the icons and the metainfo file from
   `dist/linux`.
-- **macOS installer:** Select the format (for example, a `.dmg`).
+- **macOS installer:** A `.dmg` file.
   Decide on code signing and notarization.
