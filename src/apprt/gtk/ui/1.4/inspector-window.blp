@@ -26,7 +26,8 @@ template $GhosttyInspectorWindow: Adw.ApplicationWindow {
       vexpand: true;
 
       $GhosttyDebugWarning {
-        visible: bind template.debug;
+        // bootty: never show the debug build banner.
+        visible: false;
       }
 
       $GhosttyInspectorWidget inspector_widget {

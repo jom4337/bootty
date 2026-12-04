@@ -156,7 +156,8 @@ template $GhosttyWindow: Adw.ApplicationWindow {
         orientation: vertical;
 
         $GhosttyDebugWarning {
-          visible: bind template.debug;
+          // bootty: never show the debug build banner.
+          visible: false;
         }
 
         Adw.ToastOverlay toast_overlay {
