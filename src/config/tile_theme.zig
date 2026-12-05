@@ -234,9 +234,9 @@ test "copyColors changes only colors" {
 }
 
 /// The decoration colors of a tile: the colors of its border and title
-/// bar. This is the same calculation as `Colors.fromConfig` in the GTK
-/// apprt (src/apprt/gtk/class/tile_frame.zig), so that the tiles look the
-/// same on all platforms.
+/// bar. The GTK apprt (src/apprt/gtk/class/tile_frame.zig) and the macOS
+/// app (through `ghostty_surface_tile_colors`) both use it, so that the
+/// tiles look the same on all platforms.
 pub const Colors = struct {
     background: Config.Color,
     foreground: Config.Color,

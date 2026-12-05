@@ -2325,6 +2325,38 @@ pub const Surface = extern struct {
         return self.private().mapped;
     }
 
+    /// BooTTY: If the core surface has a tile theme, set our config to the
+    /// app config with the conditional state and the tile theme applied.
+    /// This is the same calculation as `CoreSurface.updateConfig`.
+    fn syncTileThemeConfig(self: *Self, surface: *CoreSurface) void {
+        const priv = self.private();
+        const name = surface.getTileTheme() orelse return;
+        const base = if (priv.config) |c| c.get() else return;
+        const alloc = Application.default().allocator();
+
+        var cond_: ?configpkg.Config = base.changeConditionalState(
+            surface.config_conditional_state,
+        ) catch |err| err: {
+            log.warn("failed to apply conditional state for tile theme err={}", .{err});
+            break :err null;
+        };
+        defer if (cond_) |*c| c.deinit();
+        const cond: *const configpkg.Config = if (cond_) |*c| c else base;
+
+        var tiled = configpkg.tile_theme.apply(alloc, cond, name) catch |err| {
+            log.warn("failed to apply tile theme name={s} err={}", .{ name, err });
+            return;
+        };
+        defer tiled.deinit();
+
+        const config_obj = Config.new(alloc, &tiled) catch |err| {
+            log.warn("failed to create tile theme config err={}", .{err});
+            return;
+        };
+        defer config_obj.unref();
+        self.setConfig(config_obj);
+    }
+
     /// Change the configuration for this surface.
     pub fn setConfig(self: *Self, config: *Config) void {
         const priv = self.private();
@@ -3835,6 +3867,13 @@ pub const Surface = extern struct {
         // Store it!
         priv.core_surface = surface;
         priv.desktop_notifications = .init(surface.id);
+
+        // BooTTY: The core surface can start with a tile theme (from
+        // `tile-theme-new`). The core does not send a config change for
+        // it, so our config does not have the theme colors yet. Put them
+        // in our config now, so that the tile border and the title bar
+        // show the colors of the tile theme.
+        self.syncTileThemeConfig(surface);
 
         // Give the render surface a pointer to the core surface so it
         // can pull presents from the renderer in its snapshot handler.

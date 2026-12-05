@@ -13,65 +13,10 @@ const Common = @import("../class.zig").Common;
 
 const log = std.log.scoped(.gtk_ghostty_tile_frame);
 
-/// The colors of a tile, from its (themed) configuration.
-pub const Colors = struct {
-    background: configpkg.Config.Color,
-    foreground: configpkg.Config.Color,
-    accent: configpkg.Config.Color,
-
-    /// Calculate the tile colors from a configuration. The accent color is
-    /// the most saturated color of the normal and bright palette colors
-    /// that has good contrast with the background. If no palette color
-    /// has good contrast, the accent is the foreground color.
-    pub fn fromConfig(config: *const configpkg.Config) Colors {
-        const bg = config.background;
-        const fg = config.foreground;
-
-        var best: ?configpkg.Config.Color = null;
-        var best_score: f64 = 0;
-        const candidates = [_]u8{ 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14 };
-        for (candidates) |i| {
-            const rgb = config.palette.value[i];
-            const c: configpkg.Config.Color = .{ .r = rgb.r, .g = rgb.g, .b = rgb.b };
-            if (contrast(c, bg) < 3.0) continue;
-            const score = saturation(c);
-            if (best == null or score > best_score) {
-                best = c;
-                best_score = score;
-            }
-        }
-
-        return .{
-            .background = bg,
-            .foreground = fg,
-            .accent = best orelse fg,
-        };
-    }
-};
-
-fn channel(v: u8) f64 {
-    const c = @as(f64, @floatFromInt(v)) / 255.0;
-    return if (c <= 0.03928) c / 12.92 else std.math.pow(f64, (c + 0.055) / 1.055, 2.4);
-}
-
-fn luminance(c: configpkg.Config.Color) f64 {
-    return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
-}
-
-/// WCAG contrast ratio of two colors (1 to 21).
-fn contrast(a: configpkg.Config.Color, b: configpkg.Config.Color) f64 {
-    const la = luminance(a);
-    const lb = luminance(b);
-    return (@max(la, lb) + 0.05) / (@min(la, lb) + 0.05);
-}
-
-/// HSV saturation of a color (0 to 1).
-fn saturation(c: configpkg.Config.Color) f64 {
-    const max: f64 = @floatFromInt(@max(c.r, @max(c.g, c.b)));
-    const min: f64 = @floatFromInt(@min(c.r, @min(c.g, c.b)));
-    if (max == 0) return 0;
-    return (max - min) / max;
-}
+/// The colors of a tile, from its (themed) configuration. The calculation
+/// is shared with the macOS app, so that the tiles look the same on all
+/// platforms.
+pub const Colors = configpkg.tile_theme.Colors;
 
 pub fn rgba(c: configpkg.Config.Color, alpha: f32) gdk.RGBA {
     return .{
@@ -289,14 +234,6 @@ pub const TileTitleBar = extern struct {
         pub const as = C.Class.as;
     };
 };
-
-test "accent color has contrast" {
-    const testing = std.testing;
-    var config = try configpkg.Config.default(testing.allocator);
-    defer config.deinit();
-    const colors = Colors.fromConfig(&config);
-    try testing.expect(contrast(colors.accent, colors.background) >= 3.0);
-}
 
 test "mix" {
     const testing = std.testing;
