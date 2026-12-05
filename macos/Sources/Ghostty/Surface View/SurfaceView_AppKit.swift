@@ -1663,6 +1663,9 @@ extension Ghostty {
             item.setImageIfDesired(systemSymbolName: "pencil.line")
             item = menu.addItem(withTitle: "Change Terminal Title...", action: #selector(changeTitle(_:)), keyEquivalent: "")
 
+            // bootty: tile theme
+            menu.addItem(TileThemeMenuItem.all[0].makeMenuItem())
+
             return menu
         }
 

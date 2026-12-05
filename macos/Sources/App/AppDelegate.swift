@@ -189,6 +189,9 @@ class AppDelegate: NSObject,
 
     @MainActor private lazy var menuShortcutManager = Ghostty.MenuShortcutManager()
 
+    /// bootty: The tile theme menu items and their keybind actions.
+    private var tileThemeMenuItems: [(action: String, item: NSMenuItem)] = []
+
     override init() {
 #if DEBUG
         ghostty = Ghostty.App(configPath: ProcessInfo.processInfo.environment["GHOSTTY_CONFIG_PATH"])
@@ -345,6 +348,9 @@ class AppDelegate: NSObject,
 
         // Setup our menu
         setupMenuImages()
+
+        // bootty: Add the tile theme items to the View menu.
+        tileThemeMenuItems = TileThemeMenuItem.install(after: menuChangeTitle)
 
         // Setup signal handlers
         setupSignals()
@@ -1285,6 +1291,9 @@ extension AppDelegate {
         syncMenuShortcut(config, action: "reset_font_size", menuItem: self.menuResetFontSize)
         syncMenuShortcut(config, action: "prompt_surface_title", menuItem: self.menuChangeTitle)
         syncMenuShortcut(config, action: "prompt_tab_title", menuItem: self.menuChangeTabTitle)
+        for (action, item) in tileThemeMenuItems {
+            syncMenuShortcut(config, action: action, menuItem: item)
+        }
         syncMenuShortcut(config, action: "toggle_quick_terminal", menuItem: self.menuQuickTerminal)
         syncMenuShortcut(config, action: "toggle_visibility", menuItem: self.menuToggleVisibility)
         syncMenuShortcut(config, action: "toggle_window_float_on_top", menuItem: self.menuFloatOnTop)
