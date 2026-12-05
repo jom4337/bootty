@@ -15,6 +15,8 @@
     ·
     <a href="https://ghostty.org/docs">Documentation</a>
     ·
+    <a href="docs/guide/bootty-users-guide.html">bootty User's Guide</a>
+    ·
     <a href="CONTRIBUTING.md">Contributing</a>
     ·
     <a href="HACKING.md">Developing</a>
@@ -44,7 +46,13 @@ See the [download page](https://ghostty.org/download) on the Ghostty website.
 
 ## Documentation
 
-See the [documentation](https://ghostty.org/docs) on the Ghostty website.
+The [bootty User's Guide](docs/guide/bootty-users-guide.html) has cheat
+sheets for Linux and macOS, a full guide to bootty and a color guide for
+all themes. It is one HTML file. Download it and open it in a web browser.
+See [docs/guide](docs/guide/README.md) to make the guide or a PDF again.
+
+See the [documentation](https://ghostty.org/docs) on the Ghostty website
+for all Ghostty features.
 
 ## Contributing and Developing
 
