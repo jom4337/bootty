@@ -20,7 +20,7 @@ The files are in `docs/guide/`:
 | `build_guide.py` | The generator script. It makes the HTML file. |
 | `README.md` | This file. |
 
-The PDF (49 Letter pages) is not in the repo. Make it with the steps below.
+The PDF (51 Letter pages) is not in the repo. Make it with the steps below.
 
 ## Online copy and downloadable copy
 
@@ -34,7 +34,7 @@ The PDF (49 Letter pages) is not in the repo. Make it with the steps below.
 
 1. Cover page and contents page (with a table of key names).
 2. Cheat sheet: Linux (one page).
-3. Cheat sheet: macOS (one page, with a "preview" warning).
+3. Cheat sheet: macOS (one page).
 4. Part 2: full guide, chapters 1–14:
    About, Install, Windows/tabs/tiles, Tabs, Splits, Tile themes,
    Config file, Themes/fonts/transparency, Copy/paste/scroll/search,
@@ -129,8 +129,7 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
 
 ## Open items
 
-- The macOS content is not tested on a Mac. The macOS version of BooTTY is in progress. Check the keys, the config path and `open -na bootty.app` when the macOS build is ready.
-- The macOS first-start steps describe the planned unsigned `.dmg`. Update them when the `.dmg` exists.
+- 2026-12-05: the macOS chapter now describes the released `.dmg`, the macOS picker (View menu, context menu, double-click to keep) and the Application Support config path. The facts come from `macos/bootty-port.md`. The macOS keys are not tested on a Mac again.
 - The guide shows the public GitHub clone URL and the application ID. Both contain the GitHub user name. Remove them if necessary.
-- The install chapter says "build from source". Update it when the `.deb` and AppImage are ready.
+- 2026-12-05: the install chapter now describes the `.deb` (Ubuntu 26.04 and Pop!_OS 26.04, installed in `/opt/bootty`). Add the AppImage when it exists.
 - Text style: ASD-STE100 Simplified Technical English.

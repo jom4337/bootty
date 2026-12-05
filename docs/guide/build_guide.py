@@ -623,7 +623,7 @@ TILE_CFG = """<span class="c"># Themes for cycle_tile_theme and tile-theme-new</
 <span class="k">keybind</span> = ctrl+alt+n=cycle_tile_theme:next
 <span class="k">keybind</span> = ctrl+alt+r=cycle_tile_theme:random"""
 
-TILE_CFG_MAC = TILE_CFG.replace("ctrl+alt+t=prompt_tile_theme", "cmd+alt+t=set_tile_theme:Nord") \
+TILE_CFG_MAC = TILE_CFG.replace("ctrl+alt+t", "cmd+alt+t") \
     .replace("ctrl+alt+n", "cmd+alt+n").replace("ctrl+alt+r", "cmd+alt+r")
 
 doc = f"""<!DOCTYPE html>
@@ -699,15 +699,19 @@ doc = f"""<!DOCTYPE html>
 <section class="page cheat" id="cs-mac">
  <div class="head">{ICON_TAG}<h2>BooTTY cheat sheet</h2><span class="os">macOS</span></div>
  <div class="rb"></div>
- <div class="warn" style="margin:10px 0 6px;font-size:.8rem"><b>Preview</b> The macOS version of BooTTY is in progress. These are the default keys of the macOS build. The tile theme picker and the tile decoration are on Linux only at this time.</div>
  <div class="kgrid" style="margin-top:8px">{cheat(True)}</div>
  <div class="tilebox"><h4>Tile themes (BooTTY)</h4>
   <div class="two"><div>
-  <p style="margin:.2em 0">There are no default keys. Add keys to your config (right). You can also use <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> and type <b>tile</b>.</p>
-  <p style="margin:.2em 0"><code>set_tile_theme:NAME</code> sets one theme. <code>cycle_tile_theme</code> goes through the list.</p>
+  <p style="margin:.2em 0">Open the theme picker:</p>
+  <ul style="margin:.2em 0 .2em 1.1em;padding:0">
+   <li>Menu bar → <b>View</b> → <b>Change Tile Theme…</b></li>
+   <li>Right-click → <b>Change Tile Theme…</b></li>
+   <li><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> → type <b>tile</b></li>
+   <li>Add keys to your config (right)</li></ul>
+  <p style="margin:.2em 0">In the picker: type to filter, <kbd>↑</kbd><kbd>↓</kbd> or a click to preview, <kbd>Return</kbd> or a double-click to keep, <kbd>Esc</kbd> to go back.</p>
   </div><div><pre>{TILE_CFG_MAC}</pre></div></div>
  </div>
- <p class="foot">Config file: <code>~/.config/bootty/config.ghostty</code> · Keys in the config: <code>cmd</code> = ⌘, <code>alt</code> = ⌥, <code>ctrl</code> = ⌃, <code>shift</code> = ⇧</p>
+ <p class="foot">Config file: <code>~/.config/bootty/config.ghostty</code> (or <b>BooTTY → Settings…</b>) · Keys in the config: <code>cmd</code> = ⌘, <code>alt</code> = ⌥, <code>ctrl</code> = ⌃, <code>shift</code> = ⇧</p>
 </section>
 
 <section class="page part"><div class="pn">PART 2</div><h1>The full guide</h1><div class="rb" style="max-width:300px;margin:0 auto"></div></section>
@@ -727,6 +731,16 @@ doc = f"""<!DOCTYPE html>
 <div class="note"><b>Note</b> BooTTY keeps the terminal identity of Ghostty. The value of <code>TERM</code> is <code>xterm-ghostty</code>. The value of <code>TERM_PROGRAM</code> is <code>ghostty</code>. Programs that support Ghostty also support BooTTY.</div>
 
 <h2 id="install"><span class="num">2</span>Install BooTTY</h2>
+<h3>Linux: install the .deb package</h3>
+<p>The <code>.deb</code> package is for Ubuntu 26.04 and Pop!_OS 26.04 (x86-64). It needs GTK 4.21.5 or newer and glibc 2.43 or newer. On other Linux versions, build BooTTY from source (see below).</p>
+<ol class="steps">
+ <li>Get the file <code>bootty_VERSION_amd64.deb</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
+ <li>Install it:<pre>sudo apt install ./bootty_*_amd64.deb</pre></li>
+ <li>Start BooTTY from your app menu, or type <code>bootty</code>.</li>
+</ol>
+<p>The package puts BooTTY in <code>/opt/bootty</code> and adds links in <code>/usr</code>. It does not use the files of the Ubuntu <code>ghostty</code> package, so you can install both. To remove BooTTY, type <code>sudo apt remove bootty</code>.</p>
+<div class="note"><b>Note</b> There are no automatic updates. Get new versions from the releases page.</div>
+
 <h3>Linux: build from source</h3>
 {fig("build", "Figure 2. Build BooTTY and install it in your home folder.")}
 <p>You need these programs:</p>
@@ -743,19 +757,22 @@ cd bootty</pre></li>
  <li>Start BooTTY from your app menu, or type <code>bootty</code>.</li>
 </ol>
 <div class="tip"><b>Tip</b> Some Linux versions have an old <code>blueprint-compiler</code>. If the build stops with a blueprint error, install version 0.20.0 or newer.</div>
-<div class="note"><b>Coming soon</b> A <code>.deb</code> package and an AppImage are on the roadmap.</div>
+<div class="note"><b>Coming soon</b> An AppImage for other Linux versions is on the roadmap.</div>
 
-<h3>macOS</h3>
-<p>The macOS version is in progress. A <code>.dmg</code> file is on the roadmap. The app in the <code>.dmg</code> will not be signed. macOS blocks an app that is not signed the first time. Do these steps one time:</p>
+<h3>macOS: install the .dmg</h3>
+<p>Get the file <code>bootty-VERSION-macos.dmg</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>. The app is universal (Apple silicon and Intel). It needs macOS 13 or later.</p>
+<p>The app is not signed and not notarized. macOS blocks an app that is not signed the first time. Do these steps one time:</p>
 {fig("macopen", "Figure 3. Open BooTTY the first time on macOS.")}
 <ol class="steps">
  <li>Open the <code>.dmg</code> file. Drag <b>BooTTY</b> to <b>Applications</b>.</li>
  <li>Open BooTTY. macOS shows a message. Click <b>Done</b>.</li>
  <li>Open <b>System Settings → Privacy &amp; Security</b>.</li>
- <li>Find the message about BooTTY. Click <b>Open Anyway</b>. Enter your password.</li>
+ <li>Find the message about bootty. Click <b>Open Anyway</b>. Enter your password.</li>
+ <li>Click <b>Open Anyway</b> in the next dialog.</li>
 </ol>
 <p>You can also remove the quarantine flag in a terminal:</p>
 <pre>xattr -dr com.apple.quarantine /Applications/bootty.app</pre>
+<div class="note"><b>Note</b> The macOS app has no automatic updates. <b>Check for Updates</b> tells you to get new versions from the releases page.</div>
 </section>
 
 <section class="page">
@@ -804,20 +821,21 @@ cd bootty</pre></li>
 {fig("anatomy", "Figure 7. The tile decoration. It uses the colors of the tile theme.")}
 <p>A tile theme changes only these colors: <code>palette</code>, <code>background</code>, <code>foreground</code>, <code>cursor-color</code>, <code>cursor-text</code>, <code>selection-foreground</code>, <code>selection-background</code> and <code>bold-color</code>. A tile theme stays when you reload the config.</p>
 
-<h3>Choose a theme with the picker (Linux)</h3>
+<h3>Choose a theme with the picker</h3>
 {fig("picker", "Figure 8. The picker shows a live preview on the tile.")}
 <ol class="steps">
- <li>Right-click in the tile. Select <b>Split → Change Tile Theme…</b>. Or press {k("Ctrl+Shift+P")} and select <b>Tile: Choose Theme…</b>.</li>
+ <li>Right-click in the tile. Select <b>Split → Change Tile Theme…</b>. Or press {k("Ctrl+Shift+P")} and select <b>Tile: Choose Theme…</b>. On macOS, select <b>View → Change Tile Theme…</b> in the menu bar, or right-click and select <b>Change Tile Theme…</b>.</li>
  <li>Type part of the theme name.</li>
  <li>Press {k("↑")} or {k("↓")}. The tile shows each theme.</li>
  <li>Press {k("Enter")} to keep the theme. Press {k("Esc")} to go back to the old colors.</li>
 </ol>
 <div class="note"><b>Note</b> The picker is a popover. It does not dim the window, so you can see the preview clearly.</div>
+<div class="note"><b>macOS</b> A click shows a preview. A double-click or {km("↩")} keeps the theme. The <b>View</b> menu also has <b>Next Tile Theme</b>, <b>Previous Tile Theme</b>, <b>Random Tile Theme</b> and <b>Reset Tile Theme</b>. If the search field shows no cursor, click it. You can type before you click.</div>
 
 <h3>Actions for keys</h3>
 <table>
  <tr><th>Action</th><th>What it does</th></tr>
- <tr><td><code>prompt_tile_theme</code></td><td>Opens the picker. Linux only.</td></tr>
+ <tr><td><code>prompt_tile_theme</code></td><td>Opens the picker.</td></tr>
  <tr><td><code>set_tile_theme:NAME</code></td><td>Sets the theme NAME on the focused tile. NAME can also be an absolute path to a theme file.</td></tr>
  <tr><td><code>set_tile_theme:</code></td><td>With an empty value: removes the tile theme. The tile uses the config colors again.</td></tr>
  <tr><td><code>cycle_tile_theme:next</code></td><td>Next theme in <code>tile-theme-cycle</code>.</td></tr>
@@ -849,6 +867,7 @@ cd bootty</pre></li>
 {fig("config", "Figure 10. BooTTY reads the settings in this order.")}
 <h3>Where is the file?</h3>
 <p>BooTTY reads <code>~/.config/bootty/config.ghostty</code>. If that file is not there, it reads <code>~/.config/bootty/config</code>. If you set <code>XDG_CONFIG_HOME</code>, BooTTY uses that folder in place of <code>~/.config</code>.</p>
+<p>On macOS, BooTTY also reads <code>~/Library/Application Support/io.github.jom4337.bootty/config.ghostty</code>. <b>BooTTY → Settings…</b> opens this file.</p>
 <p>To open the file, press {k("Ctrl+,")} (macOS: {km("⌘ ,")}). Or type <code>bootty +edit-config</code>.</p>
 <div class="note"><b>Note</b> BooTTY does not read the Ghostty config in <code>~/.config/ghostty</code>. To use your Ghostty settings, copy the file, or add <code>config-file = ~/.config/ghostty/config</code>.</div>
 <h3>The syntax</h3>
@@ -984,15 +1003,16 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <p>BooTTY uses its own folders. It does not use the Ghostty folders.</p>
 <table>
  <tr><th>Item</th><th>Linux path</th></tr>
- <tr><td>Program</td><td><code>~/.local/bin/bootty</code> (or <code>/usr/bin/bootty</code>)</td></tr>
+ <tr><td>Program</td><td><code>~/.local/bin/bootty</code> (build from source) or <code>/opt/bootty/bin/bootty</code> (<code>.deb</code>, with a link in <code>/usr/bin</code>)</td></tr>
  <tr><td>Config file</td><td><code>~/.config/bootty/config.ghostty</code></td></tr>
  <tr><td>Your themes</td><td><code>~/.config/bootty/themes/</code></td></tr>
- <tr><td>Built-in themes</td><td><code>~/.local/share/bootty/themes/</code></td></tr>
- <tr><td>Shell integration</td><td><code>~/.local/share/bootty/shell-integration/</code></td></tr>
+ <tr><td>Built-in themes</td><td><code>~/.local/share/bootty/themes/</code> or <code>/opt/bootty/share/bootty/themes/</code></td></tr>
+ <tr><td>Shell integration</td><td><code>~/.local/share/bootty/shell-integration/</code> or <code>/opt/bootty/share/bootty/shell-integration/</code></td></tr>
  <tr><td>Crash reports</td><td><code>~/.local/state/bootty/</code></td></tr>
  <tr><td>Application ID</td><td><code>io.github.jom4337.bootty</code></td></tr>
 </table>
-<p>To remove BooTTY, delete the program, the <code>share/bootty</code> folder, and the desktop and icon files. Your config stays in <code>~/.config/bootty</code>.</p>
+<p>To remove the <code>.deb</code> package, type <code>sudo apt remove bootty</code>. To remove a build from source, delete the program, the <code>share/bootty</code> folder, and the desktop and icon files. Your config stays in <code>~/.config/bootty</code>.</p>
+<p>On macOS, the app is <code>/Applications/bootty.app</code>. The bundle ID is <code>io.github.jom4337.bootty</code>. To remove BooTTY, move the app to the Trash.</p>
 
 <h2 id="trouble"><span class="num">14</span>Troubleshooting</h2>
 <table>
@@ -1002,7 +1022,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
  <tr><td>Wrong colors or keys over SSH.</td><td>The remote computer does not know <code>xterm-ghostty</code>.</td><td>See <a href="#shell">SSH</a>.</td></tr>
  <tr><td><code>sudo</code> programs show errors about the terminal.</td><td>Root does not find the terminfo.</td><td>Copy the terminfo to <code>/etc/terminfo/x/</code>.</td></tr>
  <tr><td>The tile border does not show.</td><td><code>tile-decoration = splits</code> and the tab has one tile.</td><td>Split the tab, or set <code>tile-decoration = always</code>.</td></tr>
- <tr><td>The tile theme picker does not open.</td><td>The picker is on Linux only.</td><td>On macOS, use <code>set_tile_theme</code> or <code>cycle_tile_theme</code>.</td></tr>
+ <tr><td>macOS says that BooTTY cannot be opened.</td><td>The app is not signed.</td><td>Click <b>Open Anyway</b> in <b>Privacy &amp; Security</b>. See <a href="#install">Install BooTTY</a>.</td></tr>
  <tr><td>A key does nothing.</td><td>Another program, or the desktop, uses the key.</td><td>Run <code>bootty +list-keybinds</code>. Bind the action to a different key.</td></tr>
  <tr><td>The background is not blurred.</td><td>The desktop has no blur support.</td><td>Use KDE Plasma, COSMIC or macOS. Or use only <code>background-opacity</code>.</td></tr>
  <tr><td>The theme name is not found.</td><td>The name is not exact.</td><td>Copy the name from <code>bootty +list-themes</code>. Names are case-sensitive.</td></tr>
