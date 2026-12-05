@@ -1,7 +1,7 @@
 # BooTTY on macOS: status and handoff
 
 This file records the state of the macOS port of BooTTY. It also lists
-the Linux tasks for Ren. Read it before you work on either platform.
+the Linux tasks. Read it before you work on either platform.
 
 ## Status
 
@@ -79,7 +79,7 @@ macos/make-dmg.sh
 
 `macos/make-dmg.sh` writes `macos/build/bootty-<version>-macos.dmg`.
 
-## Linux tasks for Ren
+## Linux tasks
 
 Status on 2026-12-05:
 
