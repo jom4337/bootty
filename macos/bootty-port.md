@@ -104,6 +104,25 @@ These tasks need a Linux build. Do them on Linux and test them there.
    this problem.
 4. **Linux installers.** The `.deb` and the AppImage are the next
    roadmap steps (see `ROADMAP.md`).
+5. **GitHub Actions workflows.** The workflows in `.github/workflows`
+   come from Ghostty. Most of them use the runners
+   `namespace-profile-ghostty-*`, which only the Ghostty project has. In
+   this fork, the "Test" runs stay "queued" forever after each push, and
+   each cancelled "Test" run starts a "Release Tip" run that skips. On
+   2026-12-05 all stuck runs were force-cancelled
+   (`gh api -X POST repos/jom4337/bootty/actions/runs/<id>/force-cancel`).
+   Decide what BooTTY needs and change the workflows:
+   - Remove or turn off the workflows that BooTTY does not use (for
+     example the vouch, milestone, snap, flatpak, release-tip and
+     publish-tag workflows).
+   - For the tests, use GitHub runners (`ubuntu-latest`,
+     `macos-latest`) or turn the workflow off. The macOS tests need the
+     Metal Toolchain.
+   - Release tags: `release-tag.yml` reacts to `v1.2.3` tags and
+     `release-lib-vt.yml` to `vt-1.2.3` tags. BooTTY uses tags such as
+     `bootty-1.4.1-macos.1`, which do not start them.
+   - Until then, you can turn off Actions in the GitHub repository
+     settings (Settings → Actions → General).
 
 ## Open the unsigned app the first time
 
