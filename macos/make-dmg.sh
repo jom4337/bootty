@@ -17,7 +17,7 @@ if [ ! -d "$app" ]; then
 fi
 
 stage=$(mktemp -d)
-trap 'rm -rf "$stage"' EXIT
+trap 'rm -rf "$stage" "${vdir:-}"' EXIT
 cp -R "$app" "$stage/"
 ln -s /Applications "$stage/Applications"
 copy="$stage/bootty.app"
@@ -26,7 +26,9 @@ plist="$copy/Contents/Info.plist"
 # Xcode writes a placeholder version. Write the version of the build
 # (for example 1.4.1-main+abc123def), the commit count as the build
 # number and the commit for the About window.
-version=$(cd "$stage" && "$copy/Contents/MacOS/bootty" +version |
+# Run it in an empty folder, so that no file it writes goes into the .dmg.
+vdir=$(mktemp -d)
+version=$(cd "$vdir" && "$copy/Contents/MacOS/bootty" +version |
     sed -n '1s/^BooTTY //p')
 if [ -z "$version" ]; then
     echo "error: cannot read the version of $app" >&2
