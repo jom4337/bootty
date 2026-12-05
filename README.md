@@ -47,9 +47,9 @@ It adds these features to Ghostty:
 
 > [!IMPORTANT]
 >
-> - This GitHub repository is the only public source of BooTTY. There are
->   no packages, no website and no other downloads. The only binary is the
->   macOS `.dmg` on the releases page. On Linux, build BooTTY from source.
+> - This GitHub repository is the only public source of BooTTY. There is
+>   no website and there are no other downloads. The only binaries are the
+>   macOS `.dmg` and the Linux `.deb` on the releases page.
 > - BooTTY is not a product of the Ghostty project. The Ghostty project
 >   does not make, test or support BooTTY. Report BooTTY problems in the
 >   [BooTTY issues](https://github.com/jom4337/bootty/issues), not to the
@@ -82,8 +82,10 @@ For more details, see [About Ghostty](https://ghostty.org/docs/about).
   [releases page](https://github.com/jom4337/bootty/releases). The app
   is not signed. See "Open the unsigned app the first time" in
   [macos/bootty-port.md](macos/bootty-port.md).
-- **BooTTY for Linux:** there is no download. Build BooTTY from the
-  source in this repository. See "Install BooTTY" in the
+- **BooTTY for Linux:** get the `.deb` (Ubuntu 26.04 and Pop!_OS 26.04)
+  from the [releases page](https://github.com/jom4337/bootty/releases).
+  On other Linux versions, build BooTTY from the source in this
+  repository. See "Install BooTTY" in the
   [BooTTY User's Guide](https://jom4337.github.io/bootty/).
 - **Ghostty:** see the [download page](https://ghostty.org/download) on
   the Ghostty website.

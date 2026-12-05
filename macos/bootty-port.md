@@ -27,7 +27,7 @@ release pages. It is not signed and not notarized.
   accent color of a tile with the same rules as `tile_frame.zig`: the
   most saturated palette color (1–6, 9–14) with a contrast of 3.0 or
   more against the background, otherwise the foreground. It has tests.
-  The GTK code can use it too (see Linux task 2).
+  The GTK code uses it too.
 - `src/build/GhosttyXcodebuild.zig`: the app is `bootty.app` with the
   executable `bootty`.
 - `images/bootty/make_macos_icon.py`: makes `images/bootty/bootty.icon`
@@ -81,48 +81,22 @@ macos/make-dmg.sh
 
 ## Linux tasks for Ren
 
-These tasks need a Linux build. Do them on Linux and test them there.
+Status on 2026-12-05:
 
-1. **User's guide, macOS chapter.** The macOS version and the `.dmg`
-   now exist. In `docs/guide/build_guide.py`:
-   - Remove the "preview" warning from the macOS cheat sheet.
-   - Replace the "build from source" install text for macOS with the
-     `.dmg` steps. Use the first-start steps in "Open the unsigned app
-     the first time" below.
-   - Check the macOS keys and the config path against this file.
-   - Build the guide again and publish it.
-2. **Accent color in one place (optional).** `tile_theme.Colors.fromConfig`
-   in `src/config/tile_theme.zig` has the same accent rules as
-   `tile_frame.zig`. The GTK code can call it, so that both platforms
-   always agree. Run `zig build test -Dtest-filter=tile` after the change.
-3. **Known gap: `tile-theme-new` in the GTK frame.** The GTK surface
-   uses the app config when it starts (`src/apprt/gtk/class/surface.zig`,
-   near the surface init). So a tile that gets its theme from
-   `tile-theme-new` can show the base colors in its border and title
-   bar until the config changes. Check this and fix it if it is real.
-   The macOS port computes the colors on demand, so it does not have
-   this problem.
-4. **Linux installers.** The `.deb` and the AppImage are the next
-   roadmap steps (see `ROADMAP.md`).
-5. **GitHub Actions workflows.** The workflows in `.github/workflows`
-   come from Ghostty. Most of them use the runners
-   `namespace-profile-ghostty-*`, which only the Ghostty project has. In
-   this fork, the "Test" runs stay "queued" forever after each push, and
-   each cancelled "Test" run starts a "Release Tip" run that skips. On
-   2026-12-05 all stuck runs were force-cancelled
-   (`gh api -X POST repos/jom4337/bootty/actions/runs/<id>/force-cancel`).
-   Decide what BooTTY needs and change the workflows:
-   - Remove or turn off the workflows that BooTTY does not use (for
-     example the vouch, milestone, snap, flatpak, release-tip and
-     publish-tag workflows).
-   - For the tests, use GitHub runners (`ubuntu-latest`,
-     `macos-latest`) or turn the workflow off. The macOS tests need the
-     Metal Toolchain.
-   - Release tags: `release-tag.yml` reacts to `v1.2.3` tags and
-     `release-lib-vt.yml` to `vt-1.2.3` tags. BooTTY uses tags such as
-     `bootty-1.4.1-macos.1`, which do not start them.
-   - Until then, you can turn off Actions in the GitHub repository
-     settings (Settings → Actions → General).
+1. **User's guide, macOS chapter.** Done. The guide describes the
+   `.dmg`, the macOS picker and the config paths. It has no "preview"
+   warning.
+2. **Accent color in one place.** Done. `tile_frame.zig` uses
+   `tile_theme.Colors`.
+3. **`tile-theme-new` in the GTK frame.** Done. The problem was real.
+   The GTK surface now applies the tile theme to its config after the
+   core surface starts (`syncTileThemeConfig` in
+   `src/apprt/gtk/class/surface.zig`).
+4. **Linux installers.** The `.deb` is done (`dist/linux/make-deb.sh`,
+   see `dist/linux/README.md`). The AppImage is open (see `ROADMAP.md`).
+5. **GitHub Actions workflows.** Done. The Ghostty workflows were
+   removed. `.github/workflows/test.yml` runs the core unit tests
+   (`zig build -Dapp-runtime=none test`) on `ubuntu-latest`.
 
 ## Open the unsigned app the first time
 
