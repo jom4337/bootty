@@ -5,9 +5,12 @@ README.md is the upstream Ghostty roadmap. It does not track BooTTY work.
 
 | # | Step                                  | Status         |
 |:-:|---------------------------------------|:--------------:|
-| 1 | macOS version                         | In progress    |
+| 1 | macOS version                         | Done           |
 | 2 | Linux installer                       | Not started    |
-| 3 | macOS installer                       | Not started    |
+| 3 | macOS installer                       | Done (`.dmg`)  |
+
+The macOS status and the open Linux tasks are in
+[macos/bootty-port.md](macos/bootty-port.md).
 
 ## Installers
 
