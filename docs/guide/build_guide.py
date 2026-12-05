@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the bootty user's guide as one self-contained HTML file."""
+"""Build the BooTTY user's guide as one self-contained HTML file."""
 import base64, html, os, sys
 
 # Usage: build_guide.py OUTPUT.html [THEMES_DIR]
-# THEMES_DIR defaults to the themes of a bootty installed in ~/.local.
+# THEMES_DIR defaults to the themes of a BooTTY installed in ~/.local.
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICON = os.path.join(HERE, "..", "..", "images", "gnome", "256.png")
 OUT = sys.argv[1]
@@ -57,7 +57,7 @@ e = html.escape
 
 
 def tile(x, y, w, h, th, title, focused=True, lines=None, deco=True, bw=3, theme_label=None):
-    """A terminal tile with the bootty decoration (border + title bar)."""
+    """A terminal tile with the BooTTY decoration (border + title bar)."""
     t = T[th]
     bg, fg, p = t["background"], t["foreground"], t["pal"]
     out = []
@@ -87,7 +87,7 @@ def svg(w, h, body, cls="fig", label=""):
             f'xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">{body}</svg>')
 
 
-def window(x, y, w, h, tabs=None, active=0, title="bootty", mac=False):
+def window(x, y, w, h, tabs=None, active=0, title="BooTTY", mac=False):
     out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#f4f4f6" stroke="#9aa0aa"/>',
            f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="#e3e4e8"/>',
            f'<rect x="{x}" y="{y + 20}" width="{w}" height="10" fill="#e3e4e8"/>']
@@ -152,19 +152,19 @@ icon_b64 = base64.b64encode(open(ICON, "rb").read()).decode()
 
 D = {}
 
-# Overview: Ghostty core + bootty layer
+# Overview: Ghostty core + BooTTY layer
 D["overview"] = svg(760, 250, arrow_defs() + f"""
 <rect x="20" y="150" width="720" height="80" rx="12" fill="#e5e7eb" stroke="#9ca3af"/>
 <text x="380" y="178" font-size="14" text-anchor="middle" font-weight="700" fill="#111827">Ghostty core (upstream)</text>
 <text x="380" y="198" font-size="11" text-anchor="middle" fill="#374151">Terminal emulation · GPU renderer · fonts · keybinds · splits and tabs · shell integration · 900+ themes</text>
 <text x="380" y="215" font-size="11" text-anchor="middle" fill="#374151">TERM=xterm-ghostty · TERM_PROGRAM=ghostty (programs keep their Ghostty support)</text>
 <rect x="20" y="20" width="720" height="110" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<text x="380" y="44" font-size="14" text-anchor="middle" font-weight="700" fill="#4c1d95">bootty layer</text>
+<text x="380" y="44" font-size="14" text-anchor="middle" font-weight="700" fill="#4c1d95">BooTTY layer</text>
 {box(40, 58, 160, 56, "Tile themes", sub="one theme per split", fill="#fff")}
 {box(215, 58, 160, 56, "Theme picker", sub="search + live preview", fill="#fff")}
 {box(390, 58, 160, 56, "Tile decoration", sub="border + title bar", fill="#fff")}
 {box(565, 58, 155, 56, "Own name + folders", sub="runs beside Ghostty", fill="#fff")}
-""", label="bootty is a layer on top of the Ghostty core")
+""", label="BooTTY is a layer on top of the Ghostty core")
 
 # Hierarchy: window > tab > tiles
 hier = window(20, 20, 460, 290, tabs=["Tab 1", "Tab 2", "Tab 3"], active=0)
@@ -275,11 +275,11 @@ cf += box(370, 40, 130, 56, "config-file = …", sub="extra files (optional)")
 cf += arrow(500, 68, 530, 68)
 cf += box(530, 40, 130, 56, "CLI flags", sub="--font-size=14")
 cf += arrow(660, 68, 690, 68)
-cf += box(690, 40, 80, 56, "bootty", fill="#fef3c7", stroke="#d97706")
+cf += box(690, 40, 80, 56, "BooTTY", fill="#fef3c7", stroke="#d97706")
 cf += '<text x="390" y="125" font-size="11" text-anchor="middle" fill="#374151">Later sources override earlier sources. The last value of a key wins.</text>'
 cf += '<path d="M255 100 C 255 150, 730 150, 730 100" fill="none" stroke="#7c3aed" stroke-dasharray="4 3" stroke-width="1.5" marker-end="url(#ah)"/>'
 cf += '<text x="490" y="160" font-size="11" text-anchor="middle" fill="#4c1d95">Reload: Ctrl+Shift+,  (macOS ⇧⌘,)</text>'
-D["config"] = svg(780, 175, cf, label="The order in which bootty reads its configuration")
+D["config"] = svg(780, 175, cf, label="The order in which BooTTY reads its configuration")
 
 # Light / dark theme
 ld = arrow_defs()
@@ -292,7 +292,7 @@ ld += tile(265, 5, 210, 80, lt, "light", lines=None, theme_label=lt)
 ld += tile(265, 115, 210, 80, dk, "dark", lines=None, theme_label=dk)
 ld += f'<text x="500" y="95" font-size="11" font-family="monospace" fill="#111827">theme = light:{e(lt)},</text>'
 ld += f'<text x="500" y="111" font-size="11" font-family="monospace" fill="#111827">        dark:{e(dk)}</text>'
-D["lightdark"] = svg(780, 200, ld, label="bootty follows the light or dark mode of the system")
+D["lightdark"] = svg(780, 200, ld, label="BooTTY follows the light or dark mode of the system")
 
 # Palette anatomy (legend for the appendix)
 pn = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
@@ -347,7 +347,7 @@ D["shell"] = svg(780, 220, si, label="Shell integration marks each prompt")
 
 # macOS: open an unsigned app
 mo = arrow_defs()
-steps = [("1", "Open the .dmg", "Drag bootty to Applications"), ("2", "Open bootty", "macOS blocks it: not signed"),
+steps = [("1", "Open the .dmg", "Drag BooTTY to Applications"), ("2", "Open BooTTY", "macOS blocks it: not signed"),
          ("3", "System Settings", "Privacy & Security"), ("4", "Click Open Anyway", "Confirm with your password"),
          ("5", "Done", "Next starts are normal")]
 for i, (n, a, b) in enumerate(steps):
@@ -361,13 +361,13 @@ D["macopen"] = svg(785, 100, mo, label="How to open an app that is not signed on
 
 # Build flow
 bf = arrow_defs()
-bf += box(10, 20, 170, 60, "git clone", sub="the bootty source")
+bf += box(10, 20, 170, 60, "git clone", sub="the BooTTY source")
 bf += arrow(180, 50, 215, 50)
 bf += box(215, 20, 190, 60, "zig build", sub="-Doptimize=ReleaseFast")
 bf += arrow(405, 50, 440, 50)
 bf += box(440, 20, 160, 60, "-p ~/.local", sub="install prefix")
 bf += arrow(600, 50, 635, 50)
-bf += box(635, 20, 140, 60, "bootty", sub="~/.local/bin/bootty", fill="#fef3c7", stroke="#d97706")
+bf += box(635, 20, 140, 60, "BooTTY", sub="~/.local/bin/bootty", fill="#fef3c7", stroke="#d97706")
 D["build"] = svg(785, 100, bf, label="Build and install from source")
 
 # Command palette mock
@@ -608,7 +608,7 @@ function f(){const s=q.value.toLowerCase(),k=m.value;
 q.addEventListener('input',f);m.addEventListener('change',f);
 """
 
-ICON_TAG = f'<img src="data:image/png;base64,{icon_b64}" alt="bootty icon">'
+ICON_TAG = f'<img src="data:image/png;base64,{icon_b64}" alt="BooTTY icon">'
 
 
 def fig(name, cap):
@@ -629,13 +629,13 @@ TILE_CFG_MAC = TILE_CFG.replace("ctrl+alt+t=prompt_tile_theme", "cmd+alt+t=set_t
 doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bootty User's Guide</title>
+<title>BooTTY User's Guide</title>
 <style>{CSS}</style></head><body>
 
 <section class="page cover">
  <div class="in">
   {ICON_TAG}
-  <h1>bootty</h1>
+  <h1>BooTTY</h1>
   <div class="sub">User's Guide</div>
   <div class="meta">Version 1.4.1-main · December 2026 · Linux and macOS</div>
   <div class="dl"><a href="bootty-users-guide.html" download="bootty-users-guide.html">⬇ Download this guide</a>
@@ -649,8 +649,8 @@ doc = f"""<!DOCTYPE html>
  <ol>
   <li><a href="#cs-linux">Cheat sheet: Linux</a></li>
   <li><a href="#cs-mac">Cheat sheet: macOS</a></li>
-  <li><a href="#about">About bootty</a></li>
-  <li><a href="#install">Install bootty</a></li>
+  <li><a href="#about">About BooTTY</a></li>
+  <li><a href="#install">Install BooTTY</a></li>
   <li><a href="#concepts">Windows, tabs and tiles</a></li>
   <li><a href="#tabs">Work with windows and tabs</a></li>
   <li><a href="#splits">Work with splits</a></li>
@@ -663,10 +663,10 @@ doc = f"""<!DOCTYPE html>
   <li><a href="#cli">Command-line actions</a></li>
   <li><a href="#files">Files and folders</a></li>
   <li><a href="#trouble">Troubleshooting</a></li>
-  <li><a href="#ref">Appendix A: bootty settings</a></li>
+  <li><a href="#ref">Appendix A: BooTTY settings</a></li>
   <li><a href="#themes">Appendix B: Theme color guide</a></li>
  </ol>
- <div class="note"><b>Note</b> bootty is based on Ghostty. Most Ghostty documentation also applies to bootty. This guide tells you about the parts that are special to bootty. It also gives the most important Ghostty features.</div>
+ <div class="note"><b>Note</b> BooTTY is based on Ghostty. Most Ghostty documentation also applies to BooTTY. This guide tells you about the parts that are special to BooTTY. It also gives the most important Ghostty features.</div>
  <h3>How to read the key names</h3>
  <table>
   <tr><th>Symbol</th><th>Linux key</th><th>macOS key</th></tr>
@@ -680,10 +680,10 @@ doc = f"""<!DOCTYPE html>
 </section>
 
 <section class="page cheat" id="cs-linux">
- <div class="head">{ICON_TAG}<h2>bootty cheat sheet</h2><span class="os">Linux</span></div>
+ <div class="head">{ICON_TAG}<h2>BooTTY cheat sheet</h2><span class="os">Linux</span></div>
  <div class="rb"></div>
  <div class="kgrid" style="margin-top:14px">{cheat(False)}</div>
- <div class="tilebox"><h4>Tile themes (bootty)</h4>
+ <div class="tilebox"><h4>Tile themes (BooTTY)</h4>
   <div class="two"><div>
   <p style="margin:.2em 0">There are no default keys. Use one of these:</p>
   <ul style="margin:.2em 0;padding-left:1.2em">
@@ -697,11 +697,11 @@ doc = f"""<!DOCTYPE html>
 </section>
 
 <section class="page cheat" id="cs-mac">
- <div class="head">{ICON_TAG}<h2>bootty cheat sheet</h2><span class="os">macOS</span></div>
+ <div class="head">{ICON_TAG}<h2>BooTTY cheat sheet</h2><span class="os">macOS</span></div>
  <div class="rb"></div>
- <div class="warn" style="margin:10px 0 6px;font-size:.8rem"><b>Preview</b> The macOS version of bootty is in progress. These are the default keys of the macOS build. The tile theme picker and the tile decoration are on Linux only at this time.</div>
+ <div class="warn" style="margin:10px 0 6px;font-size:.8rem"><b>Preview</b> The macOS version of BooTTY is in progress. These are the default keys of the macOS build. The tile theme picker and the tile decoration are on Linux only at this time.</div>
  <div class="kgrid" style="margin-top:8px">{cheat(True)}</div>
- <div class="tilebox"><h4>Tile themes (bootty)</h4>
+ <div class="tilebox"><h4>Tile themes (BooTTY)</h4>
   <div class="two"><div>
   <p style="margin:.2em 0">There are no default keys. Add keys to your config (right). You can also use <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> and type <b>tile</b>.</p>
   <p style="margin:.2em 0"><code>set_tile_theme:NAME</code> sets one theme. <code>cycle_tile_theme</code> goes through the list.</p>
@@ -713,22 +713,22 @@ doc = f"""<!DOCTYPE html>
 <section class="page part"><div class="pn">PART 2</div><h1>The full guide</h1><div class="rb" style="max-width:300px;margin:0 auto"></div></section>
 
 <section class="page">
-<h2 id="about"><span class="num">1</span>About bootty</h2>
-{fig("overview", "Figure 1. bootty adds a small layer on top of the Ghostty core.")}
-<p>bootty is a terminal emulator. It is a fork of Ghostty. It is fast and it uses the GPU to draw text.</p>
-<p>bootty adds these features to Ghostty:</p>
+<h2 id="about"><span class="num">1</span>About BooTTY</h2>
+{fig("overview", "Figure 1. BooTTY adds a small layer on top of the Ghostty core.")}
+<p>BooTTY is a terminal emulator. It is a fork of Ghostty. It is fast and it uses the GPU to draw text.</p>
+<p>BooTTY adds these features to Ghostty:</p>
 <ul>
  <li><b>Tile themes.</b> Each split can have its own color theme.</li>
  <li><b>Theme picker.</b> A searchable list with a live preview.</li>
  <li><b>Tile decoration.</b> A colored border and a title bar on each split.</li>
- <li><b>Own name and folders.</b> bootty and Ghostty can be installed together.</li>
+ <li><b>Own name and folders.</b> BooTTY and Ghostty can be installed together.</li>
  <li><b>Blur fixes.</b> The background blur covers all of the window, also on COSMIC.</li>
 </ul>
-<div class="note"><b>Note</b> bootty keeps the terminal identity of Ghostty. The value of <code>TERM</code> is <code>xterm-ghostty</code>. The value of <code>TERM_PROGRAM</code> is <code>ghostty</code>. Programs that support Ghostty also support bootty.</div>
+<div class="note"><b>Note</b> BooTTY keeps the terminal identity of Ghostty. The value of <code>TERM</code> is <code>xterm-ghostty</code>. The value of <code>TERM_PROGRAM</code> is <code>ghostty</code>. Programs that support Ghostty also support BooTTY.</div>
 
-<h2 id="install"><span class="num">2</span>Install bootty</h2>
+<h2 id="install"><span class="num">2</span>Install BooTTY</h2>
 <h3>Linux: build from source</h3>
-{fig("build", "Figure 2. Build bootty and install it in your home folder.")}
+{fig("build", "Figure 2. Build BooTTY and install it in your home folder.")}
 <p>You need these programs:</p>
 <ul>
  <li>Zig 0.17</li>
@@ -738,21 +738,21 @@ doc = f"""<!DOCTYPE html>
 <ol class="steps">
  <li>Get the source code:<pre>git clone https://github.com/jom4337/bootty.git
 cd bootty</pre></li>
- <li>Build and install bootty in <code>~/.local</code>:<pre>zig build -p ~/.local -Doptimize=ReleaseFast</pre></li>
+ <li>Build and install BooTTY in <code>~/.local</code>:<pre>zig build -p ~/.local -Doptimize=ReleaseFast</pre></li>
  <li>Make sure that <code>~/.local/bin</code> is in your <code>PATH</code>.</li>
- <li>Start bootty from your app menu, or type <code>bootty</code>.</li>
+ <li>Start BooTTY from your app menu, or type <code>bootty</code>.</li>
 </ol>
 <div class="tip"><b>Tip</b> Some Linux versions have an old <code>blueprint-compiler</code>. If the build stops with a blueprint error, install version 0.20.0 or newer.</div>
 <div class="note"><b>Coming soon</b> A <code>.deb</code> package and an AppImage are on the roadmap.</div>
 
 <h3>macOS</h3>
 <p>The macOS version is in progress. A <code>.dmg</code> file is on the roadmap. The app in the <code>.dmg</code> will not be signed. macOS blocks an app that is not signed the first time. Do these steps one time:</p>
-{fig("macopen", "Figure 3. Open bootty the first time on macOS.")}
+{fig("macopen", "Figure 3. Open BooTTY the first time on macOS.")}
 <ol class="steps">
- <li>Open the <code>.dmg</code> file. Drag <b>bootty</b> to <b>Applications</b>.</li>
- <li>Open bootty. macOS shows a message. Click <b>Done</b>.</li>
+ <li>Open the <code>.dmg</code> file. Drag <b>BooTTY</b> to <b>Applications</b>.</li>
+ <li>Open BooTTY. macOS shows a message. Click <b>Done</b>.</li>
  <li>Open <b>System Settings → Privacy &amp; Security</b>.</li>
- <li>Find the message about bootty. Click <b>Open Anyway</b>. Enter your password.</li>
+ <li>Find the message about BooTTY. Click <b>Open Anyway</b>. Enter your password.</li>
 </ol>
 <p>You can also remove the quarantine flag in a terminal:</p>
 <pre>xattr -dr com.apple.quarantine /Applications/bootty.app</pre>
@@ -763,9 +763,9 @@ cd bootty</pre></li>
 {fig("hierarchy", "Figure 4. A window holds tabs. A tab holds one or more tiles.")}
 <table>
  <tr><th>Item</th><th>What it is</th></tr>
- <tr><td>Window</td><td>A bootty window on your desktop.</td></tr>
+ <tr><td>Window</td><td>A BooTTY window on your desktop.</td></tr>
  <tr><td>Tab</td><td>One page in a window. The tab bar shows when you have two or more tabs.</td></tr>
- <tr><td>Tile</td><td>One terminal in a tab. bootty calls a split a <i>tile</i>. A new window and a new tab each start with one tile.</td></tr>
+ <tr><td>Tile</td><td>One terminal in a tab. BooTTY calls a split a <i>tile</i>. A new window and a new tab each start with one tile.</td></tr>
 </table>
 <p>Each tile runs its own shell. Each tile can have its own tile theme.</p>
 
@@ -782,7 +782,7 @@ cd bootty</pre></li>
  <tr><td>Close the tab</td><td>{k("Ctrl+Shift+W")}</td><td>{km("⌥ ⌘ W")}</td></tr>
  <tr><td>Close the window</td><td>{k("Alt+F4")}</td><td>{km("⇧ ⌘ W")}</td></tr>
  <tr><td>Fullscreen on / off</td><td>{k("Ctrl+Enter")}</td><td>{km("⌃ ⌘ F")}</td></tr>
- <tr><td>Quit bootty</td><td>{k("Ctrl+Shift+Q")}</td><td>{km("⌘ Q")}</td></tr>
+ <tr><td>Quit BooTTY</td><td>{k("Ctrl+Shift+Q")}</td><td>{km("⌘ Q")}</td></tr>
 </table>
 <p>To rename a tile, right-click in the terminal. Select <b>Split → Change Title…</b>.</p>
 </section>
@@ -824,7 +824,7 @@ cd bootty</pre></li>
  <tr><td><code>cycle_tile_theme:previous</code></td><td>Previous theme in <code>tile-theme-cycle</code>.</td></tr>
  <tr><td><code>cycle_tile_theme:random</code></td><td>A random theme from <code>tile-theme-cycle</code>.</td></tr>
 </table>
-<p>If <code>tile-theme-cycle</code> is empty, bootty uses all of the available themes.</p>
+<p>If <code>tile-theme-cycle</code> is empty, BooTTY uses all of the available themes.</p>
 <h3>Example configuration</h3>
 <pre>{TILE_CFG}
 <span class="k">keybind</span> = ctrl+alt+0=set_tile_theme:
@@ -846,11 +846,11 @@ cd bootty</pre></li>
 
 <section class="page">
 <h2 id="config"><span class="num">7</span>The configuration file</h2>
-{fig("config", "Figure 10. bootty reads the settings in this order.")}
+{fig("config", "Figure 10. BooTTY reads the settings in this order.")}
 <h3>Where is the file?</h3>
-<p>bootty reads <code>~/.config/bootty/config.ghostty</code>. If that file is not there, it reads <code>~/.config/bootty/config</code>. If you set <code>XDG_CONFIG_HOME</code>, bootty uses that folder in place of <code>~/.config</code>.</p>
+<p>BooTTY reads <code>~/.config/bootty/config.ghostty</code>. If that file is not there, it reads <code>~/.config/bootty/config</code>. If you set <code>XDG_CONFIG_HOME</code>, BooTTY uses that folder in place of <code>~/.config</code>.</p>
 <p>To open the file, press {k("Ctrl+,")} (macOS: {km("⌘ ,")}). Or type <code>bootty +edit-config</code>.</p>
-<div class="note"><b>Note</b> bootty does not read the Ghostty config in <code>~/.config/ghostty</code>. To use your Ghostty settings, copy the file, or add <code>config-file = ~/.config/ghostty/config</code>.</div>
+<div class="note"><b>Note</b> BooTTY does not read the Ghostty config in <code>~/.config/ghostty</code>. To use your Ghostty settings, copy the file, or add <code>config-file = ~/.config/ghostty/config</code>.</div>
 <h3>The syntax</h3>
 <pre><span class="c"># A comment starts with #</span>
 <span class="k">font-family</span> = JetBrains Mono
@@ -882,7 +882,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <section class="page">
 <h2 id="appearance"><span class="num">8</span>Themes, fonts and transparency</h2>
 <h3>Set a theme for all tiles</h3>
-<p>bootty has more than 900 themes. Appendix B shows all of them. Set a theme with the <code>theme</code> key:</p>
+<p>BooTTY has more than 900 themes. Appendix B shows all of them. Set a theme with the <code>theme</code> key:</p>
 <pre><span class="k">theme</span> = Dracula</pre>
 <p>To follow the light or dark mode of your system, give two themes:</p>
 {fig("lightdark", "Figure 11. One theme for light mode, one theme for dark mode.")}
@@ -897,7 +897,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <pre><span class="k">font-family</span> = Noto Sans Mono
 <span class="k">font-size</span> = 11
 <span class="k">font-feature</span> = -calt        <span class="c"># turn off ligatures</span></pre>
-<p>To see the fonts that bootty can use, type <code>bootty +list-fonts</code>. bootty has a built-in fallback font with Nerd Font symbols.</p>
+<p>To see the fonts that BooTTY can use, type <code>bootty +list-fonts</code>. BooTTY has a built-in fallback font with Nerd Font symbols.</p>
 <h3>Transparency and blur</h3>
 {fig("opacity", "Figure 13. Background opacity and blur.")}
 <pre><span class="k">background-opacity</span> = 0.85
@@ -915,7 +915,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
  <li>On Linux, a selection also goes to the primary selection. Middle-click or {k("Shift+Insert")} pastes it.</li>
  <li>To copy on select, set <code>copy-on-select = clipboard</code>.</li>
 </ul>
-<div class="warn"><b>Caution</b> bootty can ask before it pastes text with more than one line. This protects you from commands that run before you read them. Do not turn off <code>clipboard-paste-protection</code> unless you understand the risk.</div>
+<div class="warn"><b>Caution</b> BooTTY can ask before it pastes text with more than one line. This protects you from commands that run before you read them. Do not turn off <code>clipboard-paste-protection</code> unless you understand the risk.</div>
 <h3>Scroll</h3>
 <table>
  <tr><th>Task</th><th>Linux</th><th>macOS</th></tr>
@@ -927,7 +927,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <h3>Search</h3>
 <ol class="steps">
  <li>Press {k("Ctrl+Shift+F")} (macOS {km("⌘ F")}).</li>
- <li>Type the text. bootty marks all matches.</li>
+ <li>Type the text. BooTTY marks all matches.</li>
  <li>Press {k("Enter")} for the next match. On macOS, use {km("⌘ G")} and {km("⇧ ⌘ G")}.</li>
  <li>Press {k("Esc")} to close the search.</li>
 </ol>
@@ -935,37 +935,37 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <p>{k("Ctrl+Shift+J")} writes the screen and its history to a file. Then it pastes the file path. This is useful to give terminal output to another program.</p>
 
 <h2 id="palette"><span class="num">10</span>The command palette</h2>
-{fig("palette_cmd", "Figure 14. The command palette lists all actions, also the bootty tile actions.")}
+{fig("palette_cmd", "Figure 14. The command palette lists all actions, also the BooTTY tile actions.")}
 <p>Use the command palette when you do not know the key for an action.</p>
 </section>
 
 <section class="page">
 <h2 id="shell"><span class="num">11</span>Shell integration</h2>
 {fig("shell", "Figure 15. Shell integration marks the start of each prompt.")}
-<p>bootty adds shell integration to bash, zsh, fish and elvish automatically. Shell integration gives these features:</p>
+<p>BooTTY adds shell integration to bash, zsh, fish and elvish automatically. Shell integration gives these features:</p>
 <ul>
  <li>Jump to the previous or next prompt.</li>
  <li>A new tab or split opens in the folder of the current tile.</li>
- <li>bootty does not ask for confirmation to close a tile that is at a prompt.</li>
+ <li>BooTTY does not ask for confirmation to close a tile that is at a prompt.</li>
  <li>Right-click → <b>Notify on Next Command Finish</b> tells you when a long command stops.</li>
- <li>With the <code>sudo</code> feature (off by default), <code>sudo</code> keeps the bootty terminfo.</li>
+ <li>With the <code>sudo</code> feature (off by default), <code>sudo</code> keeps the BooTTY terminfo.</li>
 </ul>
 <p>To set the features, use <code>shell-integration-features</code>. For example: <code>shell-integration-features = ssh-terminfo,ssh-env</code>.</p>
 <h3>SSH</h3>
 <p>A remote computer often does not know <code>xterm-ghostty</code>. Then programs show wrong colors or keys. Do one of these:</p>
 <ul>
- <li>Turn on the <code>ssh-terminfo</code> feature. bootty copies its terminfo to the remote computer.</li>
- <li>Turn on the <code>ssh-env</code> feature. bootty sets <code>TERM=xterm-256color</code> for SSH.</li>
+ <li>Turn on the <code>ssh-terminfo</code> feature. BooTTY copies its terminfo to the remote computer.</li>
+ <li>Turn on the <code>ssh-env</code> feature. BooTTY sets <code>TERM=xterm-256color</code> for SSH.</li>
  <li>Copy the terminfo yourself: <pre>infocmp -x xterm-ghostty | ssh REMOTE -- tic -x -</pre></li>
 </ul>
 
 <h2 id="cli"><span class="num">12</span>Command-line actions</h2>
 <table>
  <tr><th>Command</th><th>What it does</th></tr>
- <tr><td><code>bootty</code></td><td>Start bootty. Add <code>-e CMD</code> to run a command.</td></tr>
+ <tr><td><code>bootty</code></td><td>Start BooTTY. Add <code>-e CMD</code> to run a command.</td></tr>
  <tr><td><code>bootty +version</code></td><td>Show the version and the build settings.</td></tr>
  <tr><td><code>bootty +list-themes</code></td><td>Show all themes with a live preview.</td></tr>
- <tr><td><code>bootty +list-fonts</code></td><td>Show the fonts that bootty can use.</td></tr>
+ <tr><td><code>bootty +list-fonts</code></td><td>Show the fonts that BooTTY can use.</td></tr>
  <tr><td><code>bootty +list-keybinds</code></td><td>Show the keys that are in use.</td></tr>
  <tr><td><code>bootty +list-actions</code></td><td>Show all actions for keybinds.</td></tr>
  <tr><td><code>bootty +list-colors</code></td><td>Show the named colors.</td></tr>
@@ -973,7 +973,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
  <tr><td><code>bootty +show-config</code></td><td>Show the settings in use.</td></tr>
  <tr><td><code>bootty +explain-config KEY</code></td><td>Show help for one setting.</td></tr>
  <tr><td><code>bootty +validate-config</code></td><td>Check the config file for errors.</td></tr>
- <tr><td><code>bootty +ssh</code></td><td>SSH with the bootty terminfo.</td></tr>
+ <tr><td><code>bootty +ssh</code></td><td>SSH with the BooTTY terminfo.</td></tr>
  <tr><td><code>bootty +crash-report</code></td><td>Show the saved crash reports.</td></tr>
 </table>
 <div class="note"><b>Note</b> On macOS, the command line runs only <code>+</code> actions. To start the app, use <code>open -na bootty.app</code>.</div>
@@ -981,7 +981,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 
 <section class="page">
 <h2 id="files"><span class="num">13</span>Files and folders</h2>
-<p>bootty uses its own folders. It does not use the Ghostty folders.</p>
+<p>BooTTY uses its own folders. It does not use the Ghostty folders.</p>
 <table>
  <tr><th>Item</th><th>Linux path</th></tr>
  <tr><td>Program</td><td><code>~/.local/bin/bootty</code> (or <code>/usr/bin/bootty</code>)</td></tr>
@@ -992,13 +992,13 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
  <tr><td>Crash reports</td><td><code>~/.local/state/bootty/</code></td></tr>
  <tr><td>Application ID</td><td><code>io.github.jom4337.bootty</code></td></tr>
 </table>
-<p>To remove bootty, delete the program, the <code>share/bootty</code> folder, and the desktop and icon files. Your config stays in <code>~/.config/bootty</code>.</p>
+<p>To remove BooTTY, delete the program, the <code>share/bootty</code> folder, and the desktop and icon files. Your config stays in <code>~/.config/bootty</code>.</p>
 
 <h2 id="trouble"><span class="num">14</span>Troubleshooting</h2>
 <table>
  <tr><th>Problem</th><th>Cause</th><th>Solution</th></tr>
  <tr><td>My settings do not apply.</td><td>Error in the config, or the setting needs a new window.</td><td>Run <code>bootty +validate-config</code>. Open a new window.</td></tr>
- <tr><td>My Ghostty settings are not used.</td><td>bootty reads <code>~/.config/bootty</code>.</td><td>Copy the file, or use <code>config-file</code>.</td></tr>
+ <tr><td>My Ghostty settings are not used.</td><td>BooTTY reads <code>~/.config/bootty</code>.</td><td>Copy the file, or use <code>config-file</code>.</td></tr>
  <tr><td>Wrong colors or keys over SSH.</td><td>The remote computer does not know <code>xterm-ghostty</code>.</td><td>See <a href="#shell">SSH</a>.</td></tr>
  <tr><td><code>sudo</code> programs show errors about the terminal.</td><td>Root does not find the terminfo.</td><td>Copy the terminfo to <code>/etc/terminfo/x/</code>.</td></tr>
  <tr><td>The tile border does not show.</td><td><code>tile-decoration = splits</code> and the tab has one tile.</td><td>Split the tab, or set <code>tile-decoration = always</code>.</td></tr>
@@ -1010,8 +1010,8 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 </section>
 
 <section class="page">
-<h2 id="ref"><span class="num">A</span>Appendix A: bootty settings</h2>
-<p>These settings are only in bootty. They are not in Ghostty.</p>
+<h2 id="ref"><span class="num">A</span>Appendix A: BooTTY settings</h2>
+<p>These settings are only in BooTTY. They are not in Ghostty.</p>
 <table>
  <tr><th>Setting</th><th>Type</th><th>Default</th><th>What it does</th></tr>
  <tr><td><code>tile-theme-cycle</code></td><td>Theme name or path. Repeat the key.</td><td>empty (= all themes)</td><td>The themes for <code>cycle_tile_theme</code> and <code>tile-theme-new</code>.</td></tr>
@@ -1020,7 +1020,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
  <tr><td><code>tile-border-width</code></td><td>0–255 pixels</td><td><code>3</code></td><td>Width of the tile border.</td></tr>
  <tr><td><code>tile-title-bar</code></td><td><code>true</code> / <code>false</code></td><td><code>true</code></td><td>Show a title bar on each tile.</td></tr>
 </table>
-<h3>bootty keybind actions</h3>
+<h3>BooTTY keybind actions</h3>
 <table>
  <tr><th>Action</th><th>Palette name</th><th>Platform</th></tr>
  <tr><td><code>prompt_tile_theme</code></td><td>Tile: Choose Theme…</td><td>Linux</td></tr>
@@ -1038,7 +1038,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 <span class="k">background-opacity</span> = 0.9
 <span class="k">background-blur</span> = true
 
-<span class="c"># bootty tile themes</span>
+<span class="c"># BooTTY tile themes</span>
 <span class="k">tile-theme-new</span> = cycle
 <span class="k">tile-theme-cycle</span> = Dracula
 <span class="k">tile-theme-cycle</span> = Nord
@@ -1055,7 +1055,7 @@ bootty +explain-config font-size       <span class="c"># help for one setting</s
 
 <section class="page" id="themes">
 <h2><span class="num">B</span>Appendix B: Theme color guide</h2>
-<p>This appendix shows all {len(names)} themes that come with bootty ({n_dark} dark, {n_light} light). Use the name exactly as shown, for example <code>theme = {e(names[100])}</code> or <code>set_tile_theme:{e(names[100])}</code>.</p>
+<p>This appendix shows all {len(names)} themes that come with BooTTY ({n_dark} dark, {n_light} light). Use the name exactly as shown, for example <code>theme = {e(names[100])}</code> or <code>set_tile_theme:{e(names[100])}</code>.</p>
 <h3>How to read a card</h3>
 <div style="display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center">
  <div class="tgrid" style="grid-template-columns:1fr">{theme_card("Dracula", T["Dracula"])}</div>

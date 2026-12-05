@@ -5,6 +5,6 @@ MimeType=inode/directory
 Actions=RunGhosttyDir
 
 [Desktop Action RunGhosttyDir]
-Name=Open bootty Here
+Name=Open BooTTY Here
 Icon=io.github.jom4337.bootty
 Exec=bootty +new-window --working-directory=%F

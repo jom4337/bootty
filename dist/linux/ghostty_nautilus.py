@@ -50,7 +50,7 @@ def get_paths_to_open(files):
 def get_items_for_files(name, files):
     paths = get_paths_to_open(files)
     if paths:
-        item = Nautilus.MenuItem(name=name, label='Open in bootty',
+        item = Nautilus.MenuItem(name=name, label='Open in BooTTY',
             icon='io.github.jom4337.bootty')
         item.connect('activate', open_in_ghostty_activated, paths)
         return [item]

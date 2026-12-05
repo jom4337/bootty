@@ -1,4 +1,4 @@
-"""Render the bootty icon: a pride-rainbow ghost on a dark terminal tile.
+"""Render the BooTTY icon: a pride-rainbow ghost on a dark terminal tile.
 
 Usage: python3 make_icon.py OUT_DIR
 Writes OUT_DIR/<size>.png for each size. All geometry is on a 1024 grid.

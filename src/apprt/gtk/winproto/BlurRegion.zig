@@ -71,7 +71,7 @@ pub fn calcForWindow(
         }
         break :off .{ @intFromFloat(x), @intFromFloat(y) };
     };
-    // bootty: COSMIC reads the blur region relative to the window
+    // BooTTY: COSMIC reads the blur region relative to the window
     // geometry (the visible window), not to the surface with its CSD
     // shadow. With the shadow offset the region moved right and down,
     // and a strip on the left of the window was not blurred.
@@ -80,7 +80,7 @@ pub fn calcForWindow(
     else
         .{ x0, y0 };
 
-    // bootty: Use the size of the window widget, which is the visible
+    // BooTTY: Use the size of the window widget, which is the visible
     // window without the CSD shadow. The old code took the surface size
     // minus two times the left/top offset, which is wrong when the shadow
     // is not the same on all sides (for example a window that the

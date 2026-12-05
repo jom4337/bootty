@@ -1,4 +1,4 @@
-//! bootty: A popover to choose the tile theme of one surface. When the
+//! BooTTY: A popover to choose the tile theme of one surface. When the
 //! selection changes, the surface shows a preview of the theme. Enter (or a
 //! click) keeps the theme. Escape (or a click outside the popover) restores
 //! the theme that the surface had before.

@@ -1,7 +1,7 @@
-# bootty Roadmap
+# BooTTY Roadmap
 
-This file tracks bootty work. The "Roadmap and Status" section in
-README.md is the upstream Ghostty roadmap. It does not track bootty work.
+This file tracks BooTTY work. The "Roadmap and Status" section in
+README.md is the upstream Ghostty roadmap. It does not track BooTTY work.
 
 | # | Step                                  | Status         |
 |:-:|---------------------------------------|:--------------:|

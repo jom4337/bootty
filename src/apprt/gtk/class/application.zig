@@ -276,7 +276,7 @@ pub const Application = extern struct {
         // We must do it now since otherwise the application won't have a name
         // to identify as.
         glib.setPrgname("bootty");
-        glib.setApplicationName("bootty");
+        glib.setApplicationName("BooTTY");
 
         // Log our GTK versions
         try gtk_version.logVersion();
@@ -2286,7 +2286,7 @@ const Action = struct {
 
         // Set a default title if we don't already have one
         const t = switch (n.title.len) {
-            0 => "bootty",
+            0 => "BooTTY",
             else => n.title,
         };
 
@@ -2774,7 +2774,7 @@ const Action = struct {
         };
     }
 
-    /// bootty: Show the tile theme dialog for the target surface.
+    /// BooTTY: Show the tile theme dialog for the target surface.
     pub fn promptTileTheme(target: apprt.Target) bool {
         switch (target) {
             .app => return false,

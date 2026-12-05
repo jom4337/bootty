@@ -11,11 +11,11 @@
   <project_license>MIT</project_license>
   <content_rating type="oars-1.1" />
   <developer id="io.github.jom4337">
-    <name>bootty contributors</name>
+    <name>BooTTY contributors</name>
   </developer>
   <description>
     <p>
-      bootty is a fork of Ghostty. Each tile (window, tab or split) can have
+      BooTTY is a fork of Ghostty. Each tile (window, tab or split) can have
       its own color theme, so that many tiled terminals are easy to identify.
     </p>
     <p>

@@ -328,7 +328,7 @@ pub const Surface = extern struct {
             );
         };
 
-        /// bootty: True while the tile theme picker of this surface is open.
+        /// BooTTY: True while the tile theme picker of this surface is open.
         /// The picker takes the keyboard focus, but the surface must not
         /// look unfocused, so that the live preview is easy to see.
         pub const @"tile-theme-picking" = struct {
@@ -750,7 +750,7 @@ pub const Surface = extern struct {
         is_split: bool = false,
         tile_theme_picking: bool = false,
 
-        /// bootty: The open tile theme picker (a child widget), or null.
+        /// BooTTY: The open tile theme picker (a child widget), or null.
         /// Not a reference: the picker clears this when it closes.
         tile_theme_picker: ?*gtk.Widget = null,
         is_split_binding: ?*gobject.Binding = null,
@@ -959,7 +959,7 @@ pub const Surface = extern struct {
             tile_theme_picking == 0);
     }
 
-    /// bootty: Mark that the tile theme picker is open (or closed).
+    /// BooTTY: Mark that the tile theme picker is open (or closed).
     pub fn setTileThemePicking(self: *Self, value: bool) void {
         const priv = self.private();
         if (!value) priv.tile_theme_picker = null;
@@ -1575,7 +1575,7 @@ pub const Surface = extern struct {
         dialog.present(self.as(gtk.Widget));
     }
 
-    /// bootty: Show the tile theme dialog for this surface.
+    /// BooTTY: Show the tile theme dialog for this surface.
     pub fn promptTileTheme(self: *Self) void {
         if (self.core() == null) return;
         // Only one picker at a time.
@@ -1593,7 +1593,7 @@ pub const Surface = extern struct {
         self.syncTileFrame();
     }
 
-    /// bootty: Update the tile border and the tile title bar from the
+    /// BooTTY: Update the tile border and the tile title bar from the
     /// configuration (which has the tile theme), the focus and the title.
     fn syncTileFrame(self: *Self) void {
         const priv = self.private();
@@ -2052,7 +2052,7 @@ pub const Surface = extern struct {
 
         self.clearDesktopNotifications();
 
-        // bootty: Remove an open tile theme picker, because it is a child
+        // BooTTY: Remove an open tile theme picker, because it is a child
         // widget of this surface.
         if (priv.tile_theme_picker) |picker| {
             priv.tile_theme_picker = null;
@@ -2596,7 +2596,7 @@ pub const Surface = extern struct {
         // window-padding-x, window-padding-y
         self.syncSplitMinSize();
 
-        // bootty: tile border and title bar
+        // BooTTY: tile border and title bar
         self.syncTileFrame();
 
         // resize-overlay-duration

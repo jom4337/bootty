@@ -1,4 +1,4 @@
-//! bootty: Tile themes.
+//! BooTTY: Tile themes.
 //!
 //! A tile theme gives one surface (a tile: a window, tab or split) its own
 //! colors. Other surfaces keep their colors. The tile theme is applied on

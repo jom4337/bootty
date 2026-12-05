@@ -1,10 +1,10 @@
-# Recap: bootty user's guide (HTML and PDF)
+# Recap: BooTTY user's guide (HTML and PDF)
 
 Date: 2026-12-04
 
 ## The request
 
-Make a bootty user's guide in HTML and in PDF, with drawings and diagrams.
+Make a BooTTY user's guide in HTML and in PDF, with drawings and diagrams.
 
 - Start with a cheat sheet for Linux and a cheat sheet for macOS.
 - Then give the full guide.
@@ -40,7 +40,7 @@ The PDF (49 Letter pages) is not in the repo. Make it with the steps below.
    Config file, Themes/fonts/transparency, Copy/paste/scroll/search,
    Command palette, Shell integration, CLI actions, Files and folders,
    Troubleshooting.
-5. Appendix A: bootty-only settings and actions, and a full example config.
+5. Appendix A: BooTTY-only settings and actions, and a full example config.
 6. Appendix B: theme color guide. 913 theme cards (697 dark, 216 light), A–Z.
 
 There are 15 SVG figures. The script draws them in Python (functions `tile`, `window`, `box`, `arrow`, `callout`). The tile drawings use the real colors of the themes.
@@ -49,9 +49,9 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
 
 | Fact | Source |
 |---|---|
-| bootty features | `git show 4e2679702` (tile themes), `f56a20b1f` (picker popover), `c221c1a13` (rename, folders), `a2a6d109c` and `9c975c654` (blur fixes) |
-| bootty config keys | `src/config/Config.zig` (`tile-theme-cycle`, `tile-theme-new`, `tile-decoration`, `tile-border-width`, `tile-title-bar`) |
-| bootty actions | `src/input/Binding.zig`, `src/input/command.zig` (palette names) |
+| BooTTY features | `git show 4e2679702` (tile themes), `f56a20b1f` (picker popover), `c221c1a13` (rename, folders), `a2a6d109c` and `9c975c654` (blur fixes) |
+| BooTTY config keys | `src/config/Config.zig` (`tile-theme-cycle`, `tile-theme-new`, `tile-decoration`, `tile-border-width`, `tile-title-bar`) |
+| BooTTY actions | `src/input/Binding.zig`, `src/input/command.zig` (palette names) |
 | Linux default keys | `bootty +list-keybinds --default` |
 | macOS default keys | `src/config/Config.zig`, function `Keybinds.init`, the `isDarwin()` block (about line 7266) |
 | Context menu labels | `src/apprt/gtk/ui/1.0/surface.blp`, `src/apprt/gtk/ui/1.4/window.blp` |
@@ -63,7 +63,7 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
 
 ## How to make the guide again
 
-1. Update the repo and install bootty, so that the themes are current:
+1. Update the repo and install BooTTY, so that the themes are current:
 
    ```bash
    cd ~/Projects/bootty
@@ -129,7 +129,7 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
 
 ## Open items
 
-- The macOS content is not tested on a Mac. The macOS version of bootty is in progress. Check the keys, the config path and `open -na bootty.app` when the macOS build is ready.
+- The macOS content is not tested on a Mac. The macOS version of BooTTY is in progress. Check the keys, the config path and `open -na bootty.app` when the macOS build is ready.
 - The macOS first-start steps describe the planned unsigned `.dmg`. Update them when the `.dmg` exists.
 - The guide shows the public GitHub clone URL and the application ID. Both contain the GitHub user name. Remove them if necessary.
 - The install chapter says "build from source". Update it when the `.deb` and AppImage are ready.

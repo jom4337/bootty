@@ -270,7 +270,7 @@ pub const Window = extern struct {
         /// State and logic for windowing protocol for a window.
         winproto: winprotopkg.Window,
 
-        /// bootty: True while an idle resync of the window protocol state
+        /// BooTTY: True while an idle resync of the window protocol state
         /// (blur region) is scheduled.
         resize_resync_pending: bool = false,
 
@@ -1261,7 +1261,7 @@ pub const Window = extern struct {
             );
         };
 
-        // bootty: GTK can change the window shadow (the surface transform)
+        // BooTTY: GTK can change the window shadow (the surface transform)
         // after this notification, in the next layout. Send the event again
         // when GTK is idle, so the blur region uses the final layout.
         const priv = self.private();
@@ -1446,7 +1446,7 @@ pub const Window = extern struct {
     ) callconv(.c) ?[*:0]const u8 {
         if (title_override_) |v| return glib.ext.dupeZ(u8, std.mem.span(v));
         if (title_) |v| return glib.ext.dupeZ(u8, std.mem.span(v));
-        return glib.ext.dupeZ(u8, "bootty");
+        return glib.ext.dupeZ(u8, "BooTTY");
     }
 
     fn closureSubtitle(
@@ -1544,7 +1544,7 @@ pub const Window = extern struct {
                 self,
                 .{ .detail = "height" },
             );
-            // bootty: Tiling, snapping and similar state changes can change
+            // BooTTY: Tiling, snapping and similar state changes can change
             // the window shadow (and so the blur region) without a change
             // of the surface size.
             _ = gobject.Object.signals.notify.connect(
@@ -2102,7 +2102,7 @@ pub const Window = extern struct {
         _: ?*glib.Variant,
         self: *Self,
     ) callconv(.c) void {
-        const name = "bootty";
+        const name = "BooTTY";
         const icon = build_config.bundle_id;
         const website = "https://github.com/jom4337/bootty";
 
@@ -2111,7 +2111,7 @@ pub const Window = extern struct {
             "application-name",
             name,
             "developer-name",
-            "bootty contributors",
+            "BooTTY contributors",
             "comments",
             "A fork of Ghostty with a separate color theme for each tile.",
             "application-icon",
@@ -2207,7 +2207,7 @@ pub const Window = extern struct {
         dialog.present(tab.as(gtk.Widget));
     }
 
-    /// bootty: Open the tile theme picker for the active surface.
+    /// BooTTY: Open the tile theme picker for the active surface.
     fn actionPromptTileTheme(
         _: *gio.SimpleAction,
         _: ?*glib.Variant,

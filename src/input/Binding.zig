@@ -617,7 +617,7 @@ pub const Action = union(enum) {
     /// If the title is empty, the surface title is reset to an empty title.
     set_surface_title: []const u8,
 
-    /// bootty: Set the color theme of the focused tile (split) only.
+    /// BooTTY: Set the color theme of the focused tile (split) only.
     /// Other tiles keep their colors. The value is a theme name, as
     /// shown by `ghostty +list-themes`, or an absolute path to a theme
     /// file. An empty value removes the tile theme, and the tile uses
@@ -630,7 +630,7 @@ pub const Action = union(enum) {
     /// For example, `set_tile_theme:Dracula`.
     set_tile_theme: []const u8,
 
-    /// bootty: Change the color theme of the focused tile to a different
+    /// BooTTY: Change the color theme of the focused tile to a different
     /// theme from `tile-theme-cycle`. If `tile-theme-cycle` is empty, all
     /// available themes are used.
     ///
@@ -641,7 +641,7 @@ pub const Action = union(enum) {
     ///   - `random`
     cycle_tile_theme: CycleTileTheme,
 
-    /// bootty: Open a searchable list of themes for the focused tile.
+    /// BooTTY: Open a searchable list of themes for the focused tile.
     /// When you move through the list, the tile shows a preview of each
     /// theme. Press Enter to keep the theme. Press Escape to go back to
     /// the previous theme.
@@ -4989,7 +4989,7 @@ test "set: formatEntries leaf_chained with text action" {
     try testing.expectEqualStrings(expected, output.written());
 }
 
-test "parse: bootty tile theme actions" {
+test "parse: BooTTY tile theme actions" {
     const testing = std.testing;
     {
         const binding = try parseSingle("a=set_tile_theme:Gruvbox Dark");

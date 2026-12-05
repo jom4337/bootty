@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $GhosttyInspectorWindow: Adw.ApplicationWindow {
-  title: _("bootty: Terminal Inspector");
+  title: _("BooTTY: Terminal Inspector");
   icon-name: "io.github.jom4337.bootty";
   default-width: 1000;
   default-height: 600;
@@ -26,7 +26,7 @@ template $GhosttyInspectorWindow: Adw.ApplicationWindow {
       vexpand: true;
 
       $GhosttyDebugWarning {
-        // bootty: never show the debug build banner.
+        // BooTTY: never show the debug build banner.
         visible: false;
       }
 

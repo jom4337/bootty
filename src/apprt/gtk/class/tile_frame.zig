@@ -1,4 +1,4 @@
-//! bootty: Tile decoration widgets. Each tile (surface) can show a colored
+//! BooTTY: Tile decoration widgets. Each tile (surface) can show a colored
 //! border and a title bar in the colors of its tile theme, so that tiles
 //! are easy to identify.
 const std = @import("std");

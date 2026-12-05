@@ -174,7 +174,7 @@ selection_scroll_active: bool = false,
 /// always enabled in this state.
 readonly: bool = false,
 
-/// bootty: The name of the tile theme of this surface, or null. A tile theme
+/// BooTTY: The name of the tile theme of this surface, or null. A tile theme
 /// gives this surface its own colors. See `configpkg.tile_theme`. Allocated
 /// with `alloc`.
 tile_theme: ?[:0]const u8 = null,
@@ -514,7 +514,7 @@ pub fn init(
         break :config c;
     } else config_original;
 
-    // bootty: Choose the tile theme for a new surface and apply it.
+    // BooTTY: Choose the tile theme for a new surface and apply it.
     var tile_theme_name: ?[:0]const u8 = try initialTileTheme(alloc, app, config_cond);
     errdefer if (tile_theme_name) |v| alloc.free(v);
     var tile_config_: ?configpkg.Config = if (tile_theme_name) |name|
@@ -1829,7 +1829,7 @@ fn notifyConfigConditionalState(self: *Surface) void {
     };
 }
 
-/// bootty: Return the tile theme for a new surface, as set by the
+/// BooTTY: Return the tile theme for a new surface, as set by the
 /// `tile-theme-new` configuration. The caller owns the returned memory.
 fn initialTileTheme(
     alloc: Allocator,
@@ -1867,12 +1867,12 @@ fn initialTileTheme(
     }
 }
 
-/// bootty: Return the name of the tile theme of this surface, or null.
+/// BooTTY: Return the name of the tile theme of this surface, or null.
 pub fn getTileTheme(self: *const Surface) ?[:0]const u8 {
     return self.tile_theme;
 }
 
-/// bootty: Set the tile theme of this surface. Null removes the tile theme.
+/// BooTTY: Set the tile theme of this surface. Null removes the tile theme.
 /// The new colors apply immediately. Other surfaces do not change.
 pub fn setTileTheme(self: *Surface, name: ?[]const u8) !void {
     // No change, nothing to do.
@@ -1916,7 +1916,7 @@ pub fn updateConfig(
     // based on our conditional state or the original config.
     const config_cond: *const configpkg.Config = if (config_) |*c| c else original;
 
-    // bootty: Apply our tile theme on top of the configuration. If the
+    // BooTTY: Apply our tile theme on top of the configuration. If the
     // theme cannot be loaded, we use the configuration without it.
     var tile_config_: ?configpkg.Config = if (self.tile_theme) |name|
         configpkg.tile_theme.apply(self.alloc, config_cond, name) catch |err| tile: {

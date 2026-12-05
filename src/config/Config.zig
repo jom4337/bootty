@@ -1082,7 +1082,7 @@ palette: Palette = .{},
 /// Available since: 1.1.0
 @"split-divider-color": ?Color = null,
 
-/// bootty: The list of themes for the `cycle_tile_theme` keybind action and
+/// BooTTY: The list of themes for the `cycle_tile_theme` keybind action and
 /// for `tile-theme-new`. Repeat this key to add more themes. Each value is a
 /// theme name (see `ghostty +list-themes`) or an absolute path to a theme
 /// file. If the list is empty, all available themes are used.
@@ -1098,7 +1098,7 @@ palette: Palette = .{},
 ///     tile-theme-cycle = Nord
 @"tile-theme-cycle": RepeatableString = .{},
 
-/// bootty: The theme that a new tile (window, tab or split) gets.
+/// BooTTY: The theme that a new tile (window, tab or split) gets.
 ///
 ///   * `none` - A new tile uses the colors from the configuration.
 ///   * `cycle` - Each new tile gets the next theme from `tile-theme-cycle`.
@@ -1107,7 +1107,7 @@ palette: Palette = .{},
 ///     comes from.
 @"tile-theme-new": TileThemeNew = .none,
 
-/// bootty: When to show the tile decoration: a colored border and a title
+/// BooTTY: When to show the tile decoration: a colored border and a title
 /// bar on each tile. The color comes from the colors of the tile, so tiles
 /// with different themes are easy to identify.
 ///
@@ -1117,12 +1117,12 @@ palette: Palette = .{},
 ///   * `always` - Always show the decoration.
 @"tile-decoration": TileDecoration = .splits,
 
-/// bootty: The width of the tile border in pixels. Set to 0 to show no
+/// BooTTY: The width of the tile border in pixels. Set to 0 to show no
 /// border. The border of the focused tile is solid. The border of an
 /// unfocused tile is dim.
 @"tile-border-width": u8 = 3,
 
-/// bootty: Show a title bar at the top of each tile. The title bar shows
+/// BooTTY: Show a title bar at the top of each tile. The title bar shows
 /// the title of the tile (for example, the title that Claude Code sets)
 /// and the name of the tile theme.
 @"tile-title-bar": bool = true,
