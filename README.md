@@ -8,17 +8,25 @@
   <br><img src="images/bootty/with-colors.svg" alt="…with colors" height="44">
 </h1>
   <p align="center">
-    Fast, native, feature-rich terminal emulator pushing modern features.
+    BooTTY is a fork of Ghostty with a color theme for each tile.
     <br />
-    A native GUI or embeddable library via <code>libghostty</code>.
+    It is available only from this GitHub repository.
     <br />
-    <a href="#about">About</a>
+    <b>BooTTY:</b>
+    <a href="#about-bootty">About</a>
+    ·
+    <a href="https://jom4337.github.io/bootty/">User's Guide</a>
+    ·
+    <a href="ROADMAP.md">Roadmap</a>
+    ·
+    <a href="https://github.com/jom4337/bootty/issues">Issues</a>
+    <br />
+    <b>Ghostty:</b>
+    <a href="#about-ghostty">About</a>
     ·
     <a href="https://ghostty.org/download">Download</a>
     ·
     <a href="https://ghostty.org/docs">Documentation</a>
-    ·
-    <a href="https://jom4337.github.io/bootty/">BooTTY User's Guide</a>
     ·
     <a href="CONTRIBUTING.md">Contributing</a>
     ·
@@ -26,7 +34,31 @@
   </p>
 </p>
 
-## About
+## About BooTTY
+
+BooTTY is a fork (a changed copy) of [Ghostty](https://ghostty.org).
+It adds these features to Ghostty:
+
+- **Tile themes.** Each tile (window, tab or split) can have its own color
+  theme.
+- **Theme picker.** A searchable list of themes with a live preview.
+- **Tile decoration.** A colored border and a title bar on each tile.
+- **Own name and folders.** BooTTY and Ghostty can be installed together.
+
+> [!IMPORTANT]
+>
+> - This GitHub repository is the only public source of BooTTY. There are
+>   no packages, no website and no other downloads. Build BooTTY from source.
+> - BooTTY is not a product of the Ghostty project. The Ghostty project
+>   does not make, test or support BooTTY. Report BooTTY problems in the
+>   [BooTTY issues](https://github.com/jom4337/bootty/issues), not to the
+>   Ghostty project.
+
+Ghostty does almost all of the work in BooTTY. The text after this
+section is the Ghostty README, with small BooTTY notes. If you like
+BooTTY, please support the [Ghostty project](https://ghostty.org).
+
+## About Ghostty
 
 Ghostty is a terminal emulator that differentiates itself by being
 fast, feature-rich, and native. While there are many excellent terminal
@@ -45,25 +77,52 @@ For more details, see [About Ghostty](https://ghostty.org/docs/about).
 
 ## Download
 
-See the [download page](https://ghostty.org/download) on the Ghostty website.
+- **BooTTY:** there is no download. Build BooTTY from the source in this
+  repository. See "Install BooTTY" in the
+  [BooTTY User's Guide](https://jom4337.github.io/bootty/).
+- **Ghostty:** see the [download page](https://ghostty.org/download) on
+  the Ghostty website.
 
 ## Documentation
 
-The BooTTY User's Guide has cheat sheets for Linux and macOS, a full
-guide to BooTTY and a color guide for all themes.
+### BooTTY documentation
 
-- Read it online: <https://jom4337.github.io/bootty/>
-- Download it: use the "Download this guide" button on the cover of the
-  online guide, or get
-  [docs/guide/bootty-users-guide.html](docs/guide/bootty-users-guide.html)
-  from the repo. It is one HTML file. Open it in a web browser.
+The BooTTY documentation is only about the BooTTY features and the
+differences from Ghostty.
 
-See [docs/guide](docs/guide/README.md) to make the guide or a PDF again.
+- **BooTTY User's Guide:** cheat sheets for Linux and macOS, a full guide
+  to BooTTY and a color guide for all themes.
+  - Read it online: <https://jom4337.github.io/bootty/>
+  - Download it: use the "Download this guide" button on the cover of the
+    online guide, or get
+    [docs/guide/bootty-users-guide.html](docs/guide/bootty-users-guide.html)
+    from this repository. It is one HTML file. Open it in a web browser.
+  - Make the guide or a PDF again: see [docs/guide](docs/guide/README.md).
+- **BooTTY roadmap:** [ROADMAP.md](ROADMAP.md).
 
-See the [documentation](https://ghostty.org/docs) on the Ghostty website
-for all Ghostty features.
+### Ghostty documentation
+
+The [Ghostty documentation](https://ghostty.org/docs) tells about all
+Ghostty features. These features are also in BooTTY. When you use the
+Ghostty documentation with BooTTY, make these changes:
+
+| In the Ghostty documentation | In BooTTY |
+| ---------------------------- | --------- |
+| The `ghostty` command        | `bootty`  |
+| `~/.config/ghostty/`         | `~/.config/bootty/` |
+| `~/.local/state/ghostty/`    | `~/.local/state/bootty/` |
+| `share/ghostty/`             | `share/bootty/` |
+
+The terminal identity does not change: `TERM=xterm-ghostty` and
+`TERM_PROGRAM=ghostty`.
 
 ## Contributing and Developing
+
+> [!NOTE]
+>
+> This section is about Ghostty. Send contributions for Ghostty to the
+> [Ghostty repository](https://github.com/ghostty-org/ghostty). For
+> BooTTY, use the [BooTTY issues](https://github.com/jom4337/bootty/issues).
 
 If you have any ideas, issues, etc. regarding Ghostty, or would like to
 contribute to Ghostty through pull requests, please check out our
@@ -72,6 +131,10 @@ to get involved with Ghostty's development as well should also read the
 ["Developing Ghostty"](HACKING.md) document for more technical details.
 
 ## Roadmap and Status
+
+> [!NOTE]
+>
+> This is the Ghostty roadmap. The BooTTY roadmap is in [ROADMAP.md](ROADMAP.md).
 
 Ghostty is stable and in use by millions of people and machines daily.
 
@@ -206,6 +269,13 @@ terminal ecosystem.
 We haven't done any of this yet.
 
 ## Crash Reports
+
+> [!WARNING]
+>
+> **BooTTY:** BooTTY saves crash reports in `$XDG_STATE_HOME/bootty/crash`.
+> Use `bootty +crash-report` to list them. Do not send BooTTY crash
+> reports to the Ghostty project. Report BooTTY crashes in the
+> [BooTTY issues](https://github.com/jom4337/bootty/issues).
 
 Ghostty has a built-in crash reporter that will generate and save crash
 reports to disk. The crash reports are saved to the `$XDG_STATE_HOME/ghostty/crash`
