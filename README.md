@@ -15,7 +15,7 @@
     ·
     <a href="https://ghostty.org/docs">Documentation</a>
     ·
-    <a href="docs/guide/bootty-users-guide.html">bootty User's Guide</a>
+    <a href="https://jom4337.github.io/bootty/">bootty User's Guide</a>
     ·
     <a href="CONTRIBUTING.md">Contributing</a>
     ·
@@ -46,9 +46,15 @@ See the [download page](https://ghostty.org/download) on the Ghostty website.
 
 ## Documentation
 
-The [bootty User's Guide](docs/guide/bootty-users-guide.html) has cheat
-sheets for Linux and macOS, a full guide to bootty and a color guide for
-all themes. It is one HTML file. Download it and open it in a web browser.
+The bootty User's Guide has cheat sheets for Linux and macOS, a full
+guide to bootty and a color guide for all themes.
+
+- Read it online: <https://jom4337.github.io/bootty/>
+- Download it: use the "Download this guide" button on the cover of the
+  online guide, or get
+  [docs/guide/bootty-users-guide.html](docs/guide/bootty-users-guide.html)
+  from the repo. It is one HTML file. Open it in a web browser.
+
 See [docs/guide](docs/guide/README.md) to make the guide or a PDF again.
 
 See the [documentation](https://ghostty.org/docs) on the Ghostty website

@@ -22,6 +22,14 @@ The files are in `docs/guide/`:
 
 The PDF (49 Letter pages) is not in the repo. Make it with the steps below.
 
+## Online copy and downloadable copy
+
+- GitHub Pages serves the `docs` folder of `main`: <https://jom4337.github.io/bootty/>.
+- `docs/index.html` and `docs/guide/index.html` send the reader to the guide.
+- `docs/.nojekyll` tells GitHub Pages to serve the files as they are, without Jekyll.
+- The cover of the guide has a "Download this guide" button. The button does not show in print or in the PDF.
+- After a push to `main` on GitHub, Pages updates the online copy automatically. Push to `github`, not only to `origin`.
+
 ## The structure of the guide
 
 1. Cover page and contents page (with a table of key names).
@@ -96,7 +104,7 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
    mkdir -p png && pdftoppm -r 60 -png bootty-users-guide.pdf png/p
    ```
 
-6. Copy the new HTML file to the repo:
+6. Copy the new HTML file to the repo. Then commit it and push it to `origin` and `github`:
 
    ```bash
    cp bootty-users-guide.html ~/Projects/bootty/docs/guide/

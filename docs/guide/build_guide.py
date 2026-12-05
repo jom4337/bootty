@@ -573,7 +573,12 @@ h3.letter{font-size:1.3rem;border-bottom:1px solid var(--line);margin:1em 0 .5em
 .part{text-align:center;padding:90px 56px}
 .part .pn{font-size:1rem;letter-spacing:.3em;color:var(--acc);font-weight:700}
 .part h1{font-size:2.6rem}
+.dl{margin-top:22px}
+.dl a{display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:999px}
+.dl a:hover{background:#6d28d9}
+.dl span{display:block;color:#a1a1aa;font-size:.82rem;margin-top:8px}
 @media print{
+  .dl{display:none}
   @page{size:Letter;margin:.45in}
   html{background:#fff;font-size:12.5px}
   .page{box-shadow:none;margin:0;max-width:none;padding:0;border-radius:0;break-after:page}
@@ -633,6 +638,8 @@ doc = f"""<!DOCTYPE html>
   <h1>bootty</h1>
   <div class="sub">User's Guide</div>
   <div class="meta">Version 1.4.1-main · December 2026 · Linux and macOS</div>
+  <div class="dl"><a href="bootty-users-guide.html" download="bootty-users-guide.html">⬇ Download this guide</a>
+   <span>One HTML file. Open it in a web browser. To make a PDF, use Print → Save as PDF.</span></div>
  </div>
  <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">{D["cover"].replace('y="150"', 'y="60"')}</svg>
 </section>
