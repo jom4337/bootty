@@ -1,10 +1,10 @@
 <!-- LOGO -->
 <h1>
 <p align="center">
-  <img src="images/icons/icon_128@2x.png" alt="bootty logo" width="128" align="middle">
+  <img src="images/icons/icon_128@2x.png" alt="BooTTY logo" width="128" align="middle">
   &nbsp;=&nbsp;
   <img src="https://github.com/user-attachments/assets/fe853809-ba8b-400b-83ab-a9a0da25be8a" alt="Ghostty logo" width="128" align="middle">
-  <br>Bootty = Ghostty …with colors
+  <br>BooTTY = Ghostty <img src="images/bootty/with-colors.svg" alt="…with colors" height="32">
 </h1>
   <p align="center">
     Fast, native, feature-rich terminal emulator pushing modern features.
