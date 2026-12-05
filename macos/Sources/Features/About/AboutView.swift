@@ -3,8 +3,11 @@ import SwiftUI
 struct AboutView: View {
     @Environment(\.openURL) var openURL
 
-    private let githubURL = URL(string: "https://github.com/ghostty-org/ghostty")
+    // bootty: The GitHub button and the commit links go to the bootty
+    // repository. BooTTY uses the Ghostty documentation.
+    private let githubURL = URL(string: "https://github.com/jom4337/bootty")
     private let docsURL = URL(string: "https://ghostty.org/docs")
+    private let ghosttyURL = URL(string: "https://ghostty.org")
 
     /// Read the commit from the bundle.
     private var build: String? { Bundle.main.infoDictionary?["CFBundleVersion"] as? String }
@@ -74,14 +77,20 @@ struct AboutView: View {
 
     var body: some View {
         VStack(alignment: .center) {
-            CyclingIconView()
+            // bootty: Show the BooTTY icon. The cycling icon view shows
+            // the Ghostty icon variants.
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 128)
+                .accessibilityLabel("BooTTY Application Icon")
 
             VStack(alignment: .center, spacing: 32) {
                 VStack(alignment: .center, spacing: 8) {
-                    Text("Ghostty")
+                    Text("BooTTY")
                         .bold()
                         .font(.title)
-                    Text("Fast, native, feature-rich terminal \nemulator pushing modern features.")
+                    Text("A fork of Ghostty with a separate \ncolor theme for each tile.")
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .font(.caption)
@@ -122,7 +131,20 @@ struct AboutView: View {
                             openURL(url)
                         }
                     }
+                    if let url = ghosttyURL {
+                        Button("Ghostty") {
+                            openURL(url)
+                        }
+                    }
                 }
+
+                Text("BooTTY is based on Ghostty by Mitchell Hashimoto \nand the Ghostty contributors.")
+                    .font(.caption)
+                    .textSelection(.enabled)
+                    .tint(.secondary)
+                    .opacity(0.8)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if let copy = self.copyright {
                     Text(copy)

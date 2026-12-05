@@ -1,0 +1,2 @@
+/* bootty: The name in the menu bar. The bundle folder is bootty.app. */
+"CFBundleName" = "BooTTY";
