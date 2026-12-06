@@ -732,7 +732,7 @@ doc = f"""<!DOCTYPE html>
 
 <h2 id="install"><span class="num">2</span>Install BooTTY</h2>
 <h3>Linux: install the .deb package</h3>
-<p>The <code>.deb</code> package is for Ubuntu 26.04 and Pop!_OS 26.04 (x86-64). It needs GTK 4.21.5 or newer and glibc 2.43 or newer. On other Linux versions, build BooTTY from source (see below).</p>
+<p>The <code>.deb</code> package is for Ubuntu 26.04 and Pop!_OS 26.04 (x86-64). It needs GTK 4.21.5 or newer and glibc 2.43 or newer. On other Linux versions, use the AppImage or build BooTTY from source (see below).</p>
 <ol class="steps">
  <li>Get the file <code>bootty_VERSION_amd64.deb</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
  <li>Install it:<pre>sudo apt install ./bootty_*_amd64.deb</pre></li>
@@ -757,7 +757,15 @@ cd bootty</pre></li>
  <li>Start BooTTY from your app menu, or type <code>bootty</code>.</li>
 </ol>
 <div class="tip"><b>Tip</b> Some Linux versions have an old <code>blueprint-compiler</code>. If the build stops with a blueprint error, install version 0.20.0 or newer.</div>
-<div class="note"><b>Coming soon</b> An AppImage for other Linux versions is on the roadmap.</div>
+<h3>Linux: run the AppImage</h3>
+<p>The AppImage works on x86-64 Linux versions with glibc 2.43 or newer. It has its own copy of GTK 4 and libadwaita. To see your glibc version, type <code>ldd --version</code>.</p>
+<ol class="steps">
+ <li>Get the file <code>bootty-VERSION-x86_64.AppImage</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
+ <li>Make it executable and start it:<pre>chmod +x bootty-*-x86_64.AppImage
+./bootty-*-x86_64.AppImage</pre></li>
+</ol>
+<p>The AppImage does not add BooTTY to the app menu. To add it, use a tool such as Gear Lever or AppImageLauncher.</p>
+<div class="tip"><b>Tip</b> If the AppImage does not start and the error is about FUSE, install the <code>libfuse2</code> package. Or start it with <code>--appimage-extract-and-run</code>.</div>
 
 <h3>macOS: install the .dmg</h3>
 <p>Get the file <code>bootty-VERSION-macos.dmg</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>. The app is universal (Apple silicon and Intel). It needs macOS 13 or later.</p>
