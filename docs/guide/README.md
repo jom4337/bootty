@@ -131,5 +131,5 @@ There are 15 SVG figures. The script draws them in Python (functions `tile`, `wi
 
 - 2026-12-05: the macOS chapter now describes the released `.dmg`, the macOS picker (View menu, context menu, double-click to keep) and the Application Support config path. The facts come from `macos/bootty-port.md`. The macOS keys are not tested on a Mac again.
 - The guide shows the public GitHub clone URL and the application ID. Both contain the GitHub user name. Remove them if necessary.
-- 2026-12-06: the install chapter describes the `.deb` (Ubuntu 26.04 and Pop!_OS 26.04, installed in `/opt/bootty`) and the AppImage (glibc 2.43 or newer).
+- 2026-12-06: the install chapter describes the `.deb` (Debian 13, Ubuntu 26.04 and newer, installed in `/opt/bootty`) and the AppImage (glibc 2.39 or newer). Both are built in the Debian 13 container (`dist/linux/build-in-docker.sh`).
 - Text style: ASD-STE100 Simplified Technical English.

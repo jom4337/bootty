@@ -247,7 +247,7 @@ h3.letter{font-size:1.3rem;border-bottom:1px solid var(--line);margin:1em 0 .5em
 
 <h2 id="install"><span class="num">2</span>Install BooTTY</h2>
 <h3>Linux: install the .deb package</h3>
-<p>The <code>.deb</code> package is for Ubuntu 26.04 and Pop!_OS 26.04 (x86-64). It needs GTK 4.21.5 or newer and glibc 2.43 or newer. On other Linux versions, use the AppImage or build BooTTY from source (see below).</p>
+<p>The <code>.deb</code> package is for Debian 13, Ubuntu 26.04, Pop!_OS 26.04 and newer versions (x86-64). Ubuntu 24.04 and Linux Mint 22 cannot use it, because their GTK and libadwaita are too old. On other Linux versions, use the AppImage or build BooTTY from source (see below).</p>
 <ol class="steps">
  <li>Get the file <code>bootty_VERSION_amd64.deb</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
  <li>Install it:<pre>sudo apt install ./bootty_*_amd64.deb</pre></li>
@@ -273,7 +273,7 @@ cd bootty</pre></li>
 </ol>
 <div class="tip"><b>Tip</b> Some Linux versions have an old <code>blueprint-compiler</code>. If the build stops with a blueprint error, install version 0.20.0 or newer.</div>
 <h3>Linux: run the AppImage</h3>
-<p>The AppImage works on x86-64 Linux versions with glibc 2.43 or newer. It has its own copy of GTK 4 and libadwaita. To see your glibc version, type <code>ldd --version</code>.</p>
+<p>The AppImage works on x86-64 Linux versions with glibc 2.39 or newer, for example Ubuntu 24.04, Linux Mint 22 and Debian 13. It has its own copy of GTK 4 and libadwaita. To see your glibc version, type <code>ldd --version</code>.</p>
 <ol class="steps">
  <li>Get the file <code>bootty-VERSION-x86_64.AppImage</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
  <li>Make it executable and start it:<pre>chmod +x bootty-*-x86_64.AppImage
