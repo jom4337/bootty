@@ -1581,6 +1581,20 @@ pub const Window = extern struct {
         self.syncAppearance();
     }
 
+    /// BooTTY: Release the window protocol objects before GTK destroys
+    /// the Wayland surface. The unrealize signal runs before the default
+    /// handler that destroys the surface. If the objects stay until
+    /// finalize, a late blur update (for example from the surface "state"
+    /// notification while the surface is destroyed) sends set_blur_region
+    /// for a destroyed surface. That is a fatal Wayland protocol error
+    /// (surface_destroyed), and the compositor then disconnects the
+    /// whole application, so all windows close.
+    fn windowUnrealize(_: *gtk.Widget, self: *Window) callconv(.c) void {
+        const priv = self.private();
+        priv.winproto.deinit();
+        priv.winproto = .none;
+    }
+
     fn propSuspended(
         _: *gtk.Window,
         _: *gobject.ParamSpec,
@@ -2461,6 +2475,7 @@ pub const Window = extern struct {
 
             // Template Callbacks
             class.bindTemplateCallback("realize", &windowRealize);
+            class.bindTemplateCallback("unrealize", &windowUnrealize);
             class.bindTemplateCallback("new_tab", &btnNewTab);
             class.bindTemplateCallback("overview_create_tab", &tabOverviewCreateTab);
             class.bindTemplateCallback("overview_notify_open", &tabOverviewOpen);

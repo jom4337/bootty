@@ -8,6 +8,7 @@ template $GhosttyWindow: Adw.ApplicationWindow {
 
   close-request => $close_request();
   realize => $realize();
+  unrealize => $unrealize();
   notify::config => $notify_config();
   notify::fullscreened => $notify_fullscreened();
   notify::is-active => $notify_is_active();
