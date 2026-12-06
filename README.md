@@ -51,6 +51,9 @@ It adds these features to Ghostty:
 >   no website and there are no other downloads. The only binaries are the
 >   macOS `.dmg`, the Linux `.deb` and the Linux AppImage on the releases
 >   page.
+> - Linux: the `.deb` is only for Debian 13, Ubuntu 26.04 LTS and
+>   Pop!_OS 26.04 (and newer versions of them). On all other Linux
+>   versions, use the AppImage. See the table in "Download".
 > - BooTTY is not a product of the Ghostty project. The Ghostty project
 >   does not make, test or support BooTTY. Report BooTTY problems in the
 >   [BooTTY issues](https://github.com/jom4337/bootty/issues), not to the
@@ -83,11 +86,24 @@ For more details, see [About Ghostty](https://ghostty.org/docs/about).
   [releases page](https://github.com/jom4337/bootty/releases). The app
   is not signed. See "Open the unsigned app the first time" in
   [macos/bootty-port.md](macos/bootty-port.md).
-- **BooTTY for Linux:** get the `.deb` (Debian 13, Ubuntu 26.04 and
-  newer) or the AppImage (x86-64 Linux with glibc 2.39 or newer, for
-  example Ubuntu 24.04 and Linux Mint 22) from the
-  [releases page](https://github.com/jom4337/bootty/releases). On older
-  Linux versions, build BooTTY from the source in this repository. See "Install BooTTY" in the
+- **BooTTY for Linux:** get the `.deb` or the AppImage from the
+  [releases page](https://github.com/jom4337/bootty/releases). Use this
+  table to choose:
+
+  | Your Linux version (x86-64) | Use |
+  |---|---|
+  | Debian 13 or newer | `.deb` |
+  | Ubuntu 26.04 LTS or newer | `.deb` |
+  | Pop!_OS 26.04 or newer | `.deb` |
+  | **All other Linux versions** with glibc 2.39 or newer (for example Ubuntu 24.04, Pop!_OS 24.04, Linux Mint 22, Fedora, Arch Linux) | **AppImage** |
+  | glibc older than 2.39 (for example Ubuntu 22.04, Pop!_OS 22.04, Debian 12) | Not supported |
+  | ARM (aarch64) | Not supported |
+
+  The `.deb` supports only the releases in the table. On all other
+  Linux versions, use the AppImage. To see your glibc version, type
+  `ldd --version`.
+
+  See "Install BooTTY" in the
   [BooTTY User's Guide](https://jom4337.github.io/bootty/).
 - **Ghostty:** see the [download page](https://ghostty.org/download) on
   the Ghostty website.

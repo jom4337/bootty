@@ -731,8 +731,19 @@ doc = f"""<!DOCTYPE html>
 <div class="note"><b>Note</b> BooTTY keeps the terminal identity of Ghostty. The value of <code>TERM</code> is <code>xterm-ghostty</code>. The value of <code>TERM_PROGRAM</code> is <code>ghostty</code>. Programs that support Ghostty also support BooTTY.</div>
 
 <h2 id="install"><span class="num">2</span>Install BooTTY</h2>
+<h3>Linux: which package?</h3>
+<table>
+ <tr><th>Your Linux version (x86-64)</th><th>Use</th></tr>
+ <tr><td>Debian 13 or newer</td><td><code>.deb</code></td></tr>
+ <tr><td>Ubuntu 26.04 LTS or newer</td><td><code>.deb</code></td></tr>
+ <tr><td>Pop!_OS 26.04 or newer</td><td><code>.deb</code></td></tr>
+ <tr><td><b>All other Linux versions</b> with glibc 2.39 or newer (for example Ubuntu 24.04, Pop!_OS 24.04, Linux Mint 22, Fedora, Arch Linux)</td><td><b>AppImage</b></td></tr>
+ <tr><td>glibc older than 2.39 (for example Ubuntu 22.04, Pop!_OS 22.04, Debian 12)</td><td>Not supported</td></tr>
+ <tr><td>ARM (aarch64)</td><td>Not supported</td></tr>
+</table>
+<div class="warn"><b>Important</b> The <code>.deb</code> supports only the releases in the table. On all other Linux versions, use the AppImage. To see your glibc version, type <code>ldd --version</code>.</div>
 <h3>Linux: install the .deb package</h3>
-<p>The <code>.deb</code> package is for Debian 13, Ubuntu 26.04, Pop!_OS 26.04 and newer versions (x86-64). Ubuntu 24.04 and Linux Mint 22 cannot use it, because their GTK and libadwaita are too old. On other Linux versions, use the AppImage or build BooTTY from source (see below).</p>
+<p>Only for Debian 13, Ubuntu 26.04 LTS, Pop!_OS 26.04 and newer versions of them (x86-64). On all other Linux versions, use the AppImage.</p>
 <ol class="steps">
  <li>Get the file <code>bootty_VERSION_amd64.deb</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
  <li>Install it:<pre>sudo apt install ./bootty_*_amd64.deb</pre></li>
@@ -741,12 +752,22 @@ doc = f"""<!DOCTYPE html>
 <p>The package puts BooTTY in <code>/opt/bootty</code> and adds links in <code>/usr</code>. It does not use the files of the Ubuntu <code>ghostty</code> package, so you can install both. To remove BooTTY, type <code>sudo apt remove bootty</code>.</p>
 <div class="note"><b>Note</b> There are no automatic updates. Get new versions from the releases page.</div>
 
+<h3>Linux: run the AppImage</h3>
+<p>Use the AppImage on all Linux versions that the <code>.deb</code> does not support. It needs x86-64 and glibc 2.39 or newer. It has its own copy of GTK 4 and libadwaita.</p>
+<ol class="steps">
+ <li>Get the file <code>bootty-VERSION-x86_64.AppImage</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
+ <li>Make it executable and start it:<pre>chmod +x bootty-*-x86_64.AppImage
+./bootty-*-x86_64.AppImage</pre></li>
+</ol>
+<p>The AppImage does not add BooTTY to the app menu. To add it, use a tool such as Gear Lever or AppImageLauncher.</p>
+<div class="tip"><b>Tip</b> If the AppImage does not start and the error is about FUSE, install the <code>libfuse2</code> package. Or start it with <code>--appimage-extract-and-run</code>.</div>
+
 <h3>Linux: build from source</h3>
 {fig("build", "Figure 2. Build BooTTY and install it in your home folder.")}
 <p>You need these programs:</p>
 <ul>
  <li>Zig 0.17</li>
- <li>GTK 4 and libadwaita (development packages)</li>
+ <li>GTK 4.14 or newer and libadwaita 1.7 or newer (development packages)</li>
  <li><code>blueprint-compiler</code> 0.20.0 or newer</li>
 </ul>
 <ol class="steps">
@@ -757,16 +778,6 @@ cd bootty</pre></li>
  <li>Start BooTTY from your app menu, or type <code>bootty</code>.</li>
 </ol>
 <div class="tip"><b>Tip</b> Some Linux versions have an old <code>blueprint-compiler</code>. If the build stops with a blueprint error, install version 0.20.0 or newer.</div>
-<h3>Linux: run the AppImage</h3>
-<p>The AppImage works on x86-64 Linux versions with glibc 2.39 or newer, for example Ubuntu 24.04, Linux Mint 22 and Debian 13. It has its own copy of GTK 4 and libadwaita. To see your glibc version, type <code>ldd --version</code>.</p>
-<ol class="steps">
- <li>Get the file <code>bootty-VERSION-x86_64.AppImage</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>.</li>
- <li>Make it executable and start it:<pre>chmod +x bootty-*-x86_64.AppImage
-./bootty-*-x86_64.AppImage</pre></li>
-</ol>
-<p>The AppImage does not add BooTTY to the app menu. To add it, use a tool such as Gear Lever or AppImageLauncher.</p>
-<div class="tip"><b>Tip</b> If the AppImage does not start and the error is about FUSE, install the <code>libfuse2</code> package. Or start it with <code>--appimage-extract-and-run</code>.</div>
-
 <h3>macOS: install the .dmg</h3>
 <p>Get the file <code>bootty-VERSION-macos.dmg</code> from the <a href="https://github.com/jom4337/bootty/releases">releases page</a>. The app is universal (Apple silicon and Intel). It needs macOS 13 or later.</p>
 <p>The app is not signed and not notarized. macOS blocks an app that is not signed the first time. Do these steps one time:</p>

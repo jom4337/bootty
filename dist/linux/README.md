@@ -17,14 +17,27 @@ It makes the `.deb` and the AppImage in `dist/linux/build/`. You need
 Docker. For the AppImage, you also need the tools in
 `~/.local/opt/appimage-tools` (see below).
 
-| Package | Needs | Works on (examples) |
-|---|---|---|
-| `.deb` | glibc 2.38, GTK 4.15.4, libadwaita 1.6 | Debian 13, Ubuntu 26.04, Pop!_OS 26.04 |
-| AppImage | glibc 2.39 | Ubuntu 24.04, Linux Mint 22, Debian 13, Ubuntu 26.04 |
+Supported Linux versions (put the same table in the README, the
+guide and the release notes):
 
-Ubuntu 24.04 and Linux Mint 22 cannot use the `.deb`: they have GTK 4.14
-and libadwaita 1.5. BooTTY needs libadwaita 1.7. The AppImage has its
-own copy of GTK and libadwaita.
+| Your Linux version (x86-64) | Use |
+|---|---|
+| Debian 13 or newer | `.deb` |
+| Ubuntu 26.04 LTS or newer | `.deb` |
+| Pop!_OS 26.04 or newer | `.deb` |
+| **All other Linux versions** with glibc 2.39 or newer (for example Ubuntu 24.04, Pop!_OS 24.04, Linux Mint 22, Fedora, Arch Linux) | **AppImage** |
+| glibc older than 2.39 (for example Ubuntu 22.04, Pop!_OS 22.04, Debian 12) | Not supported |
+| ARM (aarch64) | Not supported |
+
+The `.deb` supports only the releases in the table. On all other
+Linux versions, use the AppImage. To see your glibc version, type
+`ldd --version`.
+
+Why: the `.deb` uses the GTK and libadwaita of the system. BooTTY needs
+libadwaita 1.7 (`minimum_adwaita` in `src/apprt/gtk/build/gresource.zig`).
+Only the releases in the table have it. The AppImage has its own GTK and
+libadwaita and needs only glibc 2.39. Systems with an older glibc cannot
+run the AppImage and cannot build BooTTY.
 
 ## The .deb package
 
