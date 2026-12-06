@@ -3,6 +3,29 @@
 This folder has the Linux desktop files of BooTTY and the scripts that
 make the Linux packages.
 
+## Release builds: use the Debian 13 container
+
+A package needs the library versions of the system that builds it. So
+make the release packages in a Debian 13 container (glibc 2.41, GTK
+4.18, libadwaita 1.7), not on a new desktop system:
+
+```sh
+dist/linux/build-in-docker.sh
+```
+
+It makes the `.deb` and the AppImage in `dist/linux/build/`. You need
+Docker. For the AppImage, you also need the tools in
+`~/.local/opt/appimage-tools` (see below).
+
+| Package | Needs | Works on (examples) |
+|---|---|---|
+| `.deb` | glibc 2.38, GTK 4.15.4, libadwaita 1.6 | Debian 13, Ubuntu 26.04, Pop!_OS 26.04 |
+| AppImage | glibc 2.39 | Ubuntu 24.04, Linux Mint 22, Debian 13, Ubuntu 26.04 |
+
+Ubuntu 24.04 and Linux Mint 22 cannot use the `.deb`: they have GTK 4.14
+and libadwaita 1.5. BooTTY needs libadwaita 1.7. The AppImage has its
+own copy of GTK and libadwaita.
+
 ## The .deb package
 
 `make-deb.sh` builds BooTTY (ReleaseFast, `-Dcpu=baseline`) and makes
@@ -32,9 +55,8 @@ You need Zig 0.17, the GTK build dependencies (see the README) and
 ### Which systems
 
 The package works on the release that built it and on newer releases.
-A build on Pop!_OS 26.04 needs glibc 2.43 and GTK 4.21.5, so it works on
-Ubuntu 26.04 and Pop!_OS 26.04. For older releases, build the package
-on the older release.
+For example, a build on Pop!_OS 26.04 needs glibc 2.43 and GTK 4.21.5.
+A build in the Debian 13 container (see above) works on more systems.
 
 ### Test the package
 

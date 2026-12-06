@@ -83,8 +83,9 @@ For more details, see [About Ghostty](https://ghostty.org/docs/about).
   [releases page](https://github.com/jom4337/bootty/releases). The app
   is not signed. See "Open the unsigned app the first time" in
   [macos/bootty-port.md](macos/bootty-port.md).
-- **BooTTY for Linux:** get the `.deb` (Ubuntu 26.04 and Pop!_OS 26.04)
-  or the AppImage (x86-64 Linux with glibc 2.43 or newer) from the
+- **BooTTY for Linux:** get the `.deb` (Debian 13, Ubuntu 26.04 and
+  newer) or the AppImage (x86-64 Linux with glibc 2.39 or newer, for
+  example Ubuntu 24.04 and Linux Mint 22) from the
   [releases page](https://github.com/jom4337/bootty/releases). On older
   Linux versions, build BooTTY from the source in this repository. See "Install BooTTY" in the
   [BooTTY User's Guide](https://jom4337.github.io/bootty/).
