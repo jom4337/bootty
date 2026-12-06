@@ -347,6 +347,10 @@ pub fn init(b: *std.Build, versions: Versions) !Config {
             // Tip releases behave just like any other pre-release so we skip.
             if (std.mem.eql(u8, tag, "tip")) continue;
 
+            // BooTTY: package release tags (for example
+            // bootty-1.4.1-linux.1) are not app version tags.
+            if (std.mem.startsWith(u8, tag, "bootty-")) continue;
+
             const expected = b.fmt("v{d}.{d}.{d}", .{
                 app_version.major,
                 app_version.minor,
