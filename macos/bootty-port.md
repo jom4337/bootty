@@ -92,8 +92,9 @@ Status on 2026-12-05:
    The GTK surface now applies the tile theme to its config after the
    core surface starts (`syncTileThemeConfig` in
    `src/apprt/gtk/class/surface.zig`).
-4. **Linux installers.** The `.deb` is done (`dist/linux/make-deb.sh`,
-   see `dist/linux/README.md`). The AppImage is open (see `ROADMAP.md`).
+4. **Linux installers.** Done. `dist/linux/make-deb.sh` makes the
+   `.deb` and `dist/linux/make-appimage.sh` makes the AppImage. See
+   `dist/linux/README.md`.
 5. **GitHub Actions workflows.** Done. The Ghostty workflows were
    removed. `.github/workflows/test.yml` runs the core unit tests
    (`zig build -Dapp-runtime=none test`) on `ubuntu-latest`.

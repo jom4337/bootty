@@ -1753,6 +1753,37 @@ pub const Surface = extern struct {
         return self.private().cursor_pos;
     }
 
+    /// BooTTY: The AppImage entry point (dist/linux/appimage/AppRun) sets
+    /// BOOTTY_APPIMAGE_ENV to the names of the variables that it changed.
+    /// For each name, BOOTTY_APPIMAGE_OLD_<name> has the old value. If that
+    /// variable is not there, the variable was not set before.
+    fn restoreAppImageEnv(env: *std.process.Environ.Map) !void {
+        const names_value = env.get("BOOTTY_APPIMAGE_ENV") orelse return;
+        var names_buf: [1024]u8 = undefined;
+        if (names_value.len > names_buf.len) return error.NoSpaceLeft;
+        const names = names_buf[0..names_value.len];
+        @memcpy(names, names_value);
+
+        var it = std.mem.tokenizeScalar(u8, names, ' ');
+        while (it.next()) |name| {
+            var key_buf: [256]u8 = undefined;
+            const key = try std.fmt.bufPrint(&key_buf, "BOOTTY_APPIMAGE_OLD_{s}", .{name});
+            if (env.get(key)) |old| {
+                try env.put(name, old);
+                _ = env.orderedRemove(key);
+            } else {
+                _ = env.orderedRemove(name);
+            }
+        }
+
+        _ = env.orderedRemove("BOOTTY_APPIMAGE_ENV");
+        // Variables of the AppImage runtime.
+        _ = env.orderedRemove("APPDIR");
+        _ = env.orderedRemove("APPIMAGE");
+        _ = env.orderedRemove("ARGV0");
+        _ = env.orderedRemove("OWD");
+    }
+
     pub fn defaultTermioEnv(self: *Self) !std.process.Environ.Map {
         const app = Application.default();
         const alloc = app.allocator();
@@ -1791,6 +1822,14 @@ pub const Surface = extern struct {
                 &env,
             );
         }
+
+        // BooTTY: In the AppImage, the AppRun hook changes some variables
+        // for the bundled GTK and saves the old values. Give the old values
+        // back to the child processes, so that they do not use the bundled
+        // GTK files.
+        restoreAppImageEnv(&env) catch |err| {
+            log.warn("unable to restore the AppImage environment err={}", .{err});
+        };
 
         // This is a hack because it ties ourselves (optionally) to the
         // Window class. The right solution we should do is emit a signal
